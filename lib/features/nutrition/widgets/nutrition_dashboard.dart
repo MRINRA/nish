@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:drift/drift.dart' show Value;
 import 'package:nish/features/nutrition/controllers/nutrition_controller.dart';
-import 'package:nish/database/app_database.dart';
+import '../../../common/theme/nish_tokens.dart';
+import 'add_meal_sheet.dart';
 
 class NutritionDashboard extends StatelessWidget {
   const NutritionDashboard({super.key});
@@ -11,253 +11,154 @@ class NutritionDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Provider.of<NutritionController>(context);
 
-    // Calculate macros from list of today's entries
-    return StreamBuilder<List<FoodEntry>>(
-      stream: controller.dailyFoodEntries, // Need to add this getter to controller
-      builder: (context, snapshot) {
-        final entries = snapshot.data ?? [];
-        
-        final double totalProtein = entries.fold(0, (sum, e) => sum + e.proteinG);
-        final double totalCalories = entries.fold(0, (sum, e) => sum + (e.calories ?? 0));
-        
-        return Card(
-          margin: const EdgeInsets.all(16),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: NishTokens.surface,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: NishTokens.shadow,
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _MacroRing(
+                label: 'Protein',
+                value: controller.todayProtein,
+                target: controller.targetProteinG,
+                unit: 'g',
+                color: NishTokens.primary,
+              ),
+              _MacroRing(
+                label: 'Calories',
+                value: controller.todayCalories,
+                target: controller.targetCalories,
+                unit: 'kcal',
+                color: Colors.orangeAccent,
+              ),
+              StreamBuilder<int>(
+                stream: controller.dailyWater,
+                initialData: 0,
+                builder: (context, snapshot) {
+                  return _MacroRing(
+                    label: 'Water',
+                    value: (snapshot.data ?? 0).toDouble(),
+                    target: controller.targetWaterMl.toDouble(),
+                    unit: 'ml',
+                    color: Colors.cyanAccent,
+                  );
+                }
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _MacroRing(
-                      label: 'Protein',
-                      value: totalProtein,
-                      target: controller.targetProteinG,
-                      unit: 'g',
-                      color: Colors.blueAccent,
-                    ),
-                    _MacroRing(
-                      label: 'Calories',
-                      value: totalCalories,
-                      target: controller.targetCalories,
-                      unit: 'kcal',
-                      color: Colors.orangeAccent,
-                    ),
-                     StreamBuilder<int>(
-                      stream: controller.dailyWater,
-                      initialData: 0,
-                      builder: (context, snapshot) {
-                        return _MacroRing(
-                          label: 'Water',
-                          value: (snapshot.data ?? 0).toDouble(),
-                          target: controller.targetWaterMl.toDouble(),
-                          unit: 'ml',
-                          color: Colors.cyanAccent,
-                        );
-                      }
-                    ),
-                  ],
+                _QuickAddButton(
+                  icon: Icons.restaurant,
+                  label: 'Meal',
+                  color: NishTokens.primary,
+                  onTap: () => _showAddMeal(context),
                 ),
-                const SizedBox(height: 16),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      ElevatedButton.icon(
-                        onPressed: () => _showAddMeal(context, controller),
-                        icon: const Icon(Icons.restaurant),
-                        label: const Text('Meal'),
-                      ),
-                      const SizedBox(width: 8),
-                      OutlinedButton.icon(
-                        onPressed: () => _showAddWater(context, controller),
-                        icon: const Icon(Icons.local_drink),
-                        label: const Text('250ml'),
-                      ),
-                      const SizedBox(width: 8),
-                      OutlinedButton(
-                         onPressed: () => controller.addMeal(name: 'Boiled Egg', protein: 6, calories: 70),
-                         child: const Text('+Egg'),
-                      ),
-                       const SizedBox(width: 8),
-                      OutlinedButton(
-                         onPressed: () => controller.addMeal(name: 'Milk 250ml', protein: 8, calories: 150),
-                         child: const Text('+Milk'),
-                      ),
-                    ],
-                  ),
+                const SizedBox(width: 12),
+                _QuickAddButton(
+                  icon: Icons.local_drink,
+                  label: '250ml',
+                  color: Colors.cyanAccent,
+                  onTap: () => _quickAddWater(context, controller, 250),
+                ),
+                const SizedBox(width: 12),
+                _QuickAddButton(
+                  icon: Icons.egg_outlined,
+                  label: '+Egg',
+                  color: Colors.orangeAccent,
+                  onTap: () => _quickAddMeal(context, controller, 'Boiled Egg', 6, 70),
+                ),
+                const SizedBox(width: 12),
+                _QuickAddButton(
+                  icon: Icons.coffee_outlined,
+                  label: '+Milk',
+                  color: Colors.blueAccent,
+                  onTap: () => _quickAddMeal(context, controller, 'Milk 250ml', 8, 150),
                 ),
               ],
             ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
-  
-  void _showAddWater(BuildContext context, NutritionController controller) {
-      controller.addWater(250);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Added 250ml water'), duration: Duration(seconds: 1)),
-      );
+
+  void _quickAddWater(BuildContext context, NutritionController controller, int ml) {
+    controller.addWater(ml);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Added ${ml}ml water!'),
+        duration: const Duration(seconds: 1),
+        backgroundColor: Colors.cyan.shade900,
+      ),
+    );
   }
 
-  void _showAddMeal(BuildContext context, NutritionController controller) {
-      // TODO: Show comprehensive add meal sheet
-      showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (context) => const AddMealSheet(), // Need to implement
-      );
+  void _quickAddMeal(BuildContext context, NutritionController controller, String name, double p, double cal) {
+    controller.addMeal(name: name, protein: p, calories: cal);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Added $name!'),
+        duration: const Duration(seconds: 1),
+        backgroundColor: NishTokens.primary,
+      ),
+    );
+  }
+
+  void _showAddMeal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => const AddMealSheet(),
+    );
   }
 }
 
-class AddMealSheet extends StatefulWidget {
-  final FoodEntry? entry;
-  const AddMealSheet({super.key, this.entry});
-  @override
-  State<AddMealSheet> createState() => _AddMealSheetState();
-}
+class _QuickAddButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
 
-class _AddMealSheetState extends State<AddMealSheet> {
-  late final TextEditingController _nameController;
-  late final TextEditingController _proteinController;
-  late final TextEditingController _carbsController;
-  late final TextEditingController _fatController;
-  late final TextEditingController _calController;
-  late final TextEditingController _notesController;
-  late final TextEditingController _tagsController;
-  
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController(text: widget.entry?.itemName);
-    _proteinController = TextEditingController(text: widget.entry?.proteinG.toString());
-    _carbsController = TextEditingController(text: widget.entry?.carbsG.toString());
-    _fatController = TextEditingController(text: widget.entry?.fatG.toString());
-    _calController = TextEditingController(text: widget.entry?.calories?.toString());
-    _notesController = TextEditingController(text: widget.entry?.notes);
-    _tagsController = TextEditingController(text: widget.entry?.tags);
-  }
+  const _QuickAddButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final controller = Provider.of<NutritionController>(context, listen: false);
-    
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-        left: 16, right: 16, top: 16,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: color.withAlpha(20),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withAlpha(50)),
+        ),
+        child: Row(
           children: [
-            Text(widget.entry == null ? 'Add Meal' : 'Edit Meal', style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _nameController,
-              decoration: const InputDecoration(labelText: 'Food Name', border: OutlineInputBorder()),
-              autofocus: widget.entry == null,
+            Icon(icon, color: color, size: 18),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _proteinController,
-                    decoration: const InputDecoration(labelText: 'Protein (g)', border: OutlineInputBorder()),
-                    keyboardType: TextInputType.number,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    controller: _calController,
-                    decoration: const InputDecoration(labelText: 'Calories', border: OutlineInputBorder()),
-                    keyboardType: TextInputType.number,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _carbsController,
-                    decoration: const InputDecoration(labelText: 'Carbs (g)', border: OutlineInputBorder()),
-                    keyboardType: TextInputType.number,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    controller: _fatController,
-                    decoration: const InputDecoration(labelText: 'Fat (g)', border: OutlineInputBorder()),
-                    keyboardType: TextInputType.number,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _tagsController,
-              decoration: const InputDecoration(labelText: 'Tags (comma separated)', border: OutlineInputBorder()),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _notesController,
-              decoration: const InputDecoration(labelText: 'Notes', border: OutlineInputBorder()),
-              maxLines: 2,
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                final name = _nameController.text.trim();
-                if (name.isEmpty) return;
-                
-                final p = double.tryParse(_proteinController.text) ?? 0;
-                final carbs = double.tryParse(_carbsController.text) ?? 0;
-                final fat = double.tryParse(_fatController.text) ?? 0;
-                final c = double.tryParse(_calController.text);
-                final notes = _notesController.text.trim();
-                final tags = _tagsController.text.trim();
-                
-                if (widget.entry == null) {
-                  controller.addMeal(
-                    name: name, 
-                    protein: p, 
-                    calories: c,
-                    carbs: carbs,
-                    fat: fat,
-                    notes: notes,
-                    tags: tags,
-                  );
-                } else {
-                  controller.updateMeal(
-                    widget.entry!.copyWith(
-                      itemName: name,
-                      proteinG: p,
-                      calories: Value(c),
-                      carbsG: carbs,
-                      fatG: fat,
-                      notes: Value(notes),
-                      tags: Value(tags),
-                    ),
-                  );
-                }
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(widget.entry == null ? 'Meal Added' : 'Meal Updated')),
-                );
-              },
-              child: Text(widget.entry == null ? 'Save Meal' : 'Update Meal'),
-            ),
-            const SizedBox(height: 32),
           ],
         ),
       ),
@@ -286,29 +187,40 @@ class _MacroRing extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 80,
-          width: 80,
+          height: 70,
+          width: 70,
           child: Stack(
             fit: StackFit.expand,
             children: [
               CircularProgressIndicator(
                 value: progress,
-                strokeWidth: 8,
-                backgroundColor: color.withOpacity(0.2),
+                strokeWidth: 6,
+                backgroundColor: color.withAlpha(20),
                 color: color,
+                strokeCap: StrokeCap.round,
               ),
               Center(
                 child: Text(
                   '${value.toInt()}',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    color: NishTokens.textPrimary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 4),
-        Text(label, style: Theme.of(context).textTheme.bodySmall),
-        Text('/ ${target.toInt()} $unit', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey)),
+        const SizedBox(height: 10),
+        Text(
+          label,
+          style: const TextStyle(color: NishTokens.textSecondary, fontSize: 12, fontWeight: FontWeight.w600),
+        ),
+        Text(
+          'Target: ${target.toInt()} $unit',
+          style: const TextStyle(color: NishTokens.textMuted, fontSize: 10),
+        ),
       ],
     );
   }

@@ -14,20 +14,29 @@ class NutritionController extends ChangeNotifier {
   Stream<List<FoodEntry>> get dailyFoodEntries => _repo.watchDailyFoodEntries();
   Stream<List<FoodEntry>> get recentMeals => _repo.watchRecentMeals();
   Stream<List<FoodEntry>> get favoriteMeals => _repo.watchFavorites();
-  Stream<List<FoodEntry>> get weeklyFood => _repo.watchWeeklyFoodEntries();
-  Stream<List<DailyCheckin>> get weeklyCheckins => DailyCheckinRepository().watchWeeklyCheckins();
 
   // Targets (Hardcoded for now, ideal: from UserProfile)
   final int targetWaterMl = 3000;
   final double targetProteinG = 120;
   final double targetCalories = 2200;
 
-  // Daily Macros (Aggregated locally from stream)
+  // Aggregated Macros
   double _todayProtein = 0;
+  double _todayCarbs = 0;
+  double _todayFat = 0;
   double _todayCalories = 0;
   
   double get todayProtein => _todayProtein;
+  double get todayCarbs => _todayCarbs;
+  double get todayFat => _todayFat;
   double get todayCalories => _todayCalories;
+
+  Stream<Map<String, double>> get dailyMacros => _repo.watchDailyMacros();
+  Stream<List<WaterEntry>> get weeklyWater => _repo.watchWeeklyWaterEntries();
+  Stream<List<FoodEntry>> get weeklyFood => _repo.watchWeeklyFoodEntries();
+  Stream<List<DailyCheckin>> get weeklyCheckins => _checkinRepo.watchWeeklyCheckins();
+  
+  final DailyCheckinRepository _checkinRepo = DailyCheckinRepository();
 
   final List<StreamSubscription> _subscriptions = [];
 
@@ -36,13 +45,13 @@ class NutritionController extends ChangeNotifier {
   }
 
   void _init() {
-    // Watch all food today to calculate macros
-    // We need a specific stream for today's food entries to sum up macros accurately.
-    // Repo WatchDailyFoodCount only gives count.
-    // I'll add watchDailyFoodEntries to repo, or reuse recentMeals if it covers today (it might not).
-    // Better to add `watchDailyFoodEntries` to repo.
-    // For now, I'll assume recentMeals covers enough or just rely on manual refresh? No, must be reactive.
-    // I will add `watchDailyFoodEntries` to NutritionRepository.
+    _subscriptions.add(_repo.watchDailyMacros().listen((macros) {
+      _todayProtein = macros['protein'] ?? 0;
+      _todayCarbs = macros['carbs'] ?? 0;
+      _todayFat = macros['fat'] ?? 0;
+      _todayCalories = macros['calories'] ?? 0;
+      notifyListeners();
+    }));
   }
 
   Future<void> addWater(int ml) async {

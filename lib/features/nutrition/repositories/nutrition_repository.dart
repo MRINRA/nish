@@ -84,11 +84,37 @@ class NutritionRepository {
           ..where((tbl) => tbl.entryTime.isBiggerOrEqualValue(today))
           ..where((tbl) => tbl.entryTime.isSmallerThanValue(tomorrow)))
         .watch()
+        .map((rows) => rows.fold(0, (sum, row) => sum + row.ml));
+  }
+
+  Stream<Map<String, double>> watchDailyMacros() {
+    final today = AppDateUtils.todayStart();
+    final tomorrow = today.add(const Duration(days: 1));
+
+    return (_db.select(_db.foodEntries)
+          ..where((tbl) => tbl.entryTime.isBiggerOrEqualValue(today))
+          ..where((tbl) => tbl.entryTime.isSmallerThanValue(tomorrow)))
+        .watch()
         .map((rows) {
-          final total = rows.fold(0, (sum, row) => sum + row.ml);
-          print('DEBUG: Water Stream emitted: ${rows.length} rows, total: $total ml');
-          return total;
-        });
+      double protein = 0;
+      double carbs = 0;
+      double fat = 0;
+      double calories = 0;
+
+      for (final row in rows) {
+        protein += row.proteinG;
+        carbs += row.carbsG;
+        fat += row.fatG;
+        calories += (row.calories ?? 0);
+      }
+
+      return {
+        'protein': protein,
+        'carbs': carbs,
+        'fat': fat,
+        'calories': calories,
+      };
+    });
   }
 
   Stream<List<WaterEntry>> watchDailyWaterEntries() {
@@ -110,10 +136,7 @@ class NutritionRepository {
       ..where((tbl) => tbl.entryTime.isBiggerOrEqualValue(today))
       ..where((tbl) => tbl.entryTime.isSmallerThanValue(tomorrow)))
       .watch()
-      .map((list) {
-        print('DEBUG: Food Stream emitted: ${list.length} items');
-        return list.length;
-      });
+      .map((list) => list.length);
   }
 
   Stream<List<FoodEntry>> watchDailyFoodEntries() {
@@ -152,6 +175,17 @@ class NutritionRepository {
     final start = end.subtract(const Duration(days: 7));
     
     return (_db.select(_db.foodEntries)
+          ..where((tbl) => tbl.entryTime.isBiggerOrEqualValue(start))
+          ..where((tbl) => tbl.entryTime.isSmallerThanValue(end))
+          ..orderBy([(t) => OrderingTerm(expression: t.entryTime)]))
+        .watch();
+  }
+
+  Stream<List<WaterEntry>> watchWeeklyWaterEntries() {
+    final end = AppDateUtils.todayStart().add(const Duration(days: 1));
+    final start = end.subtract(const Duration(days: 7));
+    
+    return (_db.select(_db.waterEntries)
           ..where((tbl) => tbl.entryTime.isBiggerOrEqualValue(start))
           ..where((tbl) => tbl.entryTime.isSmallerThanValue(end))
           ..orderBy([(t) => OrderingTerm(expression: t.entryTime)]))

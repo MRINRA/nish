@@ -5,11 +5,13 @@ import 'package:intl/intl.dart';
 
 class NutritionCharts extends StatelessWidget {
   final List<FoodEntry> weeklyFood;
+  final List<WaterEntry> weeklyWater;
   final List<DailyCheckin> weeklyCheckins;
 
   const NutritionCharts({
     super.key,
     required this.weeklyFood,
+    required this.weeklyWater,
     required this.weeklyCheckins,
   });
 
@@ -19,10 +21,12 @@ class NutritionCharts extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Text('Weekly Progress', style: Theme.of(context).textTheme.titleLarge),
         ),
         _buildProteinChart(context),
+        const SizedBox(height: 24),
+        _buildWaterChart(context),
         const SizedBox(height: 24),
         _buildRoutineChart(context),
         const SizedBox(height: 32),
@@ -48,13 +52,13 @@ class NutritionCharts extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 150,
+          height: 120,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: BarChart(
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
-                maxY: 150,
+                maxY: 200,
                 barGroups: List.generate(days.length, (i) {
                   return BarChartGroupData(
                     x: i,
@@ -62,7 +66,71 @@ class NutritionCharts extends StatelessWidget {
                       BarChartRodData(
                         toY: data[days[i]]!,
                         color: Colors.blueAccent,
-                        width: 16,
+                        width: 12,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                      ),
+                    ],
+                  );
+                }),
+                titlesData: FlTitlesData(
+                  show: true,
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        int index = value.toInt();
+                        if (index < 0 || index >= days.length) return const Text('');
+                        return Text(days[index].substring(0, 1));
+                      },
+                    ),
+                  ),
+                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                ),
+                gridData: const FlGridData(show: false),
+                borderData: FlBorderData(show: false),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWaterChart(BuildContext context) {
+    final Map<String, double> data = _getWeeklyWaterData();
+    final List<String> days = data.keys.toList();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Water Intake (ml)'),
+              Text('Avg: ${_calcAvg(data.values).toStringAsFixed(0)}ml', style: const TextStyle(color: Colors.cyanAccent)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 120,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: BarChart(
+              BarChartData(
+                alignment: BarChartAlignment.spaceAround,
+                maxY: 4000,
+                barGroups: List.generate(days.length, (i) {
+                  return BarChartGroupData(
+                    x: i,
+                    barRods: [
+                      BarChartRodData(
+                        toY: data[days[i]]!,
+                        color: Colors.cyanAccent,
+                        width: 12,
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                       ),
                     ],
@@ -112,7 +180,7 @@ class NutritionCharts extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 150,
+          height: 120,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: LineChart(
@@ -131,7 +199,7 @@ class NutritionCharts extends StatelessWidget {
                     dotData: const FlDotData(show: true),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: Colors.redAccent.withOpacity(0.1),
+                      color: Colors.redAccent.withAlpha(20),
                     ),
                   ),
                 ],
@@ -177,6 +245,26 @@ class NutritionCharts extends StatelessWidget {
         }
       }
       result[dayKey] = protein;
+    }
+    return result;
+  }
+
+  Map<String, double> _getWeeklyWaterData() {
+    final result = <String, double>{};
+    final now = DateTime.now();
+    for (int i = 6; i >= 0; i--) {
+      final date = now.subtract(Duration(days: i));
+      final dayKey = DateFormat('E').format(date);
+      
+      double water = 0;
+      for (final entry in weeklyWater) {
+        if (entry.entryTime.year == date.year &&
+            entry.entryTime.month == date.month &&
+            entry.entryTime.day == date.day) {
+          water += entry.ml;
+        }
+      }
+      result[dayKey] = water;
     }
     return result;
   }

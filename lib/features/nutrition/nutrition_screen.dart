@@ -7,6 +7,7 @@ import 'widgets/nutrition_dashboard.dart';
 import 'widgets/food_log_list.dart';
 import 'widgets/water_log_list.dart';
 import 'widgets/nutrition_charts.dart';
+import 'widgets/add_meal_sheet.dart';
 import '../routine/routine_screen.dart';
 
 class NutritionScreen extends StatelessWidget {
@@ -62,14 +63,20 @@ class _NutritionView extends StatelessWidget {
           StreamBuilder<List<FoodEntry>>(
             stream: controller.weeklyFood,
             builder: (context, foodSnapshot) {
-              return StreamBuilder<List<DailyCheckin>>(
-                stream: controller.weeklyCheckins,
-                builder: (context, checkinSnapshot) {
-                  return NutritionCharts(
-                    weeklyFood: foodSnapshot.data ?? [],
-                    weeklyCheckins: checkinSnapshot.data ?? [],
+              return StreamBuilder<List<WaterEntry>>(
+                stream: controller.weeklyWater,
+                builder: (context, waterSnapshot) {
+                  return StreamBuilder<List<DailyCheckin>>(
+                    stream: controller.weeklyCheckins,
+                    builder: (context, checkinSnapshot) {
+                      return NutritionCharts(
+                        weeklyFood: foodSnapshot.data ?? [],
+                        weeklyWater: waterSnapshot.data ?? [],
+                        weeklyCheckins: checkinSnapshot.data ?? [],
+                      );
+                    },
                   );
-                },
+                }
               );
             },
           ),
