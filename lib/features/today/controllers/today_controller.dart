@@ -40,11 +40,11 @@ class TodayController extends ChangeNotifier {
   int get todayWaterMl => _todayWaterMl;
   int get todayFoodCount => _todayFoodCount;
   double get todayExpenseTotal => _todayExpenseTotal;
-  
+
   /// Daily Score Calculation (0-100)
   int get dailyScore {
     int score = 0;
-    
+
     // 1. Workout (+30)
     if (_todayCheckin?.workoutDone == true) score += 30;
 
@@ -75,46 +75,56 @@ class TodayController extends ChangeNotifier {
     notifyListeners();
 
     // 1. Watch Checkin
-    _subscriptions.add(_dailyRepo.watchTodayCheckin().listen(
-      (data) {
-        if (data != null) {
-          _todayCheckin = data;
-          _parseRoutineNotes();
-          notifyListeners();
-          debugPrint('DEBUG: Daily checkin initialized: ${data.id}');
-        }
-      },
-      onError: (e) {
-        debugPrint('ERROR: checkin stream failed: $e');
-      },
-    ));
+    _subscriptions.add(
+      _dailyRepo.watchTodayCheckin().listen(
+        (data) {
+          if (data != null) {
+            _todayCheckin = data;
+            _parseRoutineNotes();
+            notifyListeners();
+            debugPrint('DEBUG: Daily checkin initialized: ${data.id}');
+          }
+        },
+        onError: (e) {
+          debugPrint('ERROR: checkin stream failed: $e');
+        },
+      ),
+    );
 
     // 2. Watch Water
-    _subscriptions.add(_nutritionRepo.watchDailyWaterTotal().listen((data) {
-      _todayWaterMl = data;
-      notifyListeners();
-      debugPrint('DEBUG: Water updated: $data');
-    }));
+    _subscriptions.add(
+      _nutritionRepo.watchDailyWaterTotal().listen((data) {
+        _todayWaterMl = data;
+        notifyListeners();
+        debugPrint('DEBUG: Water updated: $data');
+      }),
+    );
 
-     // 3. Watch Food
-    _subscriptions.add(_nutritionRepo.watchDailyFoodCount().listen((data) {
-      _todayFoodCount = data;
-      notifyListeners();
-      debugPrint('DEBUG: Food count updated: $data');
-    }));
+    // 3. Watch Food
+    _subscriptions.add(
+      _nutritionRepo.watchDailyFoodCount().listen((data) {
+        _todayFoodCount = data;
+        notifyListeners();
+        debugPrint('DEBUG: Food count updated: $data');
+      }),
+    );
 
     // 4. Watch Expense
-    _subscriptions.add(_moneyRepo.watchDailyExpenseTotal().listen((data) {
-      _todayExpenseTotal = data;
-      notifyListeners();
-      debugPrint('DEBUG: Expense updated: $data');
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchDailyExpenseTotal().listen((data) {
+        _todayExpenseTotal = data;
+        notifyListeners();
+        debugPrint('DEBUG: Expense updated: $data');
+      }),
+    );
 
     // 5. Watch User Profile
-    _subscriptions.add(_userRepo.watchUserProfile().listen((data) {
-      _userProfile = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _userRepo.watchUserProfile().listen((data) {
+        _userProfile = data;
+        notifyListeners();
+      }),
+    );
   }
 
   void _parseRoutineNotes() {
@@ -145,13 +155,18 @@ class TodayController extends ChangeNotifier {
     try {
       if (_todayCheckin == null) await loadData();
       if (_todayCheckin == null) return;
-      
+
       if (_isSaving) return;
       _isSaving = true;
       notifyListeners();
 
-      debugPrint('DEBUG: Toggling workout. Current: ${_todayCheckin!.workoutDone}');
-      await _dailyRepo.toggleWorkoutDone(_todayCheckin!.id, _todayCheckin!.workoutDone);
+      debugPrint(
+        'DEBUG: Toggling workout. Current: ${_todayCheckin!.workoutDone}',
+      );
+      await _dailyRepo.toggleWorkoutDone(
+        _todayCheckin!.id,
+        _todayCheckin!.workoutDone,
+      );
       debugPrint('DEBUG: Workout toggled.');
     } catch (e, stack) {
       debugPrint('ERROR: toggleWorkout failed: $e\n$stack');
@@ -173,15 +188,15 @@ class TodayController extends ChangeNotifier {
       } else {
         newIds.add(id);
       }
-      
+
       // Calculate routine score: (completed / total) * 100
       final total = _routineItems.length;
       final score = total > 0 ? ((newIds.length / total) * 100).round() : 0;
-      
+
       await _dailyRepo.updateRoutineItems(_todayCheckin!.id, newIds, score);
     } catch (e, stack) {
-       debugPrint('ERROR: toggleRoutineItem failed: $e\n$stack');
-       rethrow;
+      debugPrint('ERROR: toggleRoutineItem failed: $e\n$stack');
+      rethrow;
     }
   }
 
@@ -252,17 +267,17 @@ class TodayController extends ChangeNotifier {
     try {
       final today = AppDateUtils.todayStart();
       debugPrint('DEBUG: Resetting today data for $today');
-      
+
       await _nutritionRepo.clearDailyFood(today);
       await _nutritionRepo.clearDailyWater(today);
       await _moneyRepo.clearDailyExpenses(today);
       await _dailyRepo.resetDailyCheckin(today);
-      
+
       // Refresh local state if needed, though streams should update automatically.
       // But _completedRoutineIds is local derived from checkin notes.
-      // Resetting checkin notes to '[]' will update the stream, 
+      // Resetting checkin notes to '[]' will update the stream,
       // which will trigger _parseRoutineNotes, updating _completedRoutineIds.
-      
+
       debugPrint('DEBUG: Reset complete.');
     } catch (e, stack) {
       debugPrint('ERROR: resetToday failed: $e\n$stack');

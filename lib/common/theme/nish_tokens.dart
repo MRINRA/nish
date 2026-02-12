@@ -5,16 +5,16 @@ class NishTokens {
   static const Color background = Color(0xFF0B0B0D);
   static const Color surface = Color(0xFF141418);
   static const Color surfaceElevated = Color(0xFF1C1C22);
-  
+
   static const Color primary = Color(0xFFE53935); // Premium Red
   static const Color income = Color(0xFF43A047); // Premium Green
   static const Color expense = Color(0xFFE53935); // Premium Red
   static const Color info = Color(0xFF4FC3F7); // Info Blue
-  
+
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFF9E9E9E);
   static const Color textMuted = Color(0xFF757575);
-  
+
   static const Color border = Color(0xFF2C2C32);
 
   // Radius

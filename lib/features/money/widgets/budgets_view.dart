@@ -76,7 +76,9 @@ class _BudgetProgressTile extends StatelessWidget {
     final hasLimit = limit > 0;
     final percent = hasLimit ? (spend / limit).clamp(0.0, 1.0) : 0.0;
     final isOver = hasLimit && spend > limit;
-    final color = isOver ? NishTokens.expense : (hasLimit ? NishTokens.income : NishTokens.info);
+    final color = isOver
+        ? NishTokens.expense
+        : (hasLimit ? NishTokens.income : NishTokens.info);
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
@@ -105,11 +107,13 @@ class _BudgetProgressTile extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    hasLimit 
-                        ? '৳${NumberFormat('#,###').format(spend)} / ৳${NumberFormat('#,###').format(limit)}' 
+                    hasLimit
+                        ? '৳${NumberFormat('#,###').format(spend)} / ৳${NumberFormat('#,###').format(limit)}'
                         : '৳${NumberFormat('#,###').format(spend)} (No limit)',
                     style: TextStyle(
-                      color: isOver ? NishTokens.expense : NishTokens.textSecondary,
+                      color: isOver
+                          ? NishTokens.expense
+                          : NishTokens.textSecondary,
                       fontWeight: isOver ? FontWeight.bold : FontWeight.normal,
                       fontSize: 13,
                     ),
@@ -136,21 +140,32 @@ class _BudgetProgressTile extends StatelessWidget {
   }
 
   void _showSetLimitDialog(BuildContext context) {
-    final ctrl = TextEditingController(text: limit > 0 ? limit.toInt().toString() : '');
+    final ctrl = TextEditingController(
+      text: limit > 0 ? limit.toInt().toString() : '',
+    );
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: NishTokens.surface,
-        title: Text('Set Budget for ${category.name}', style: const TextStyle(color: NishTokens.textPrimary)),
+        title: Text(
+          'Set Budget for ${category.name}',
+          style: const TextStyle(color: NishTokens.textPrimary),
+        ),
         content: TextField(
           controller: ctrl,
-          decoration: const InputDecoration(labelText: 'Monthly Limit', prefixText: '৳ '),
+          decoration: const InputDecoration(
+            labelText: 'Monthly Limit',
+            prefixText: '৳ ',
+          ),
           keyboardType: TextInputType.number,
           autofocus: true,
           style: const TextStyle(color: NishTokens.textPrimary),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () {
               final val = double.tryParse(ctrl.text);
@@ -159,7 +174,10 @@ class _BudgetProgressTile extends StatelessWidget {
                 Navigator.pop(ctx);
               }
             },
-            child: const Text('Set', style: TextStyle(color: NishTokens.primary)),
+            child: const Text(
+              'Set',
+              style: TextStyle(color: NishTokens.primary),
+            ),
           ),
         ],
       ),

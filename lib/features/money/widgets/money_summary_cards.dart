@@ -71,9 +71,7 @@ class _SummaryRowCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: NishTokens.surface,
         borderRadius: NishTokens.borderCircle,
-        border: Border(
-          top: BorderSide(color: color, width: 3),
-        ),
+        border: Border(top: BorderSide(color: color, width: 3)),
         boxShadow: NishTokens.shadow,
       ),
       child: Column(

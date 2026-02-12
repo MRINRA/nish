@@ -8,7 +8,7 @@ class MoneyController extends ChangeNotifier {
   final MoneyRepository _moneyRepo;
 
   DateTime _selectedMonth = DateTime(DateTime.now().year, DateTime.now().month);
-  
+
   List<MoneyTransaction> _monthTransactions = [];
   double _monthlyIncome = 0;
   double _monthlyExpense = 0;
@@ -34,8 +34,9 @@ class MoneyController extends ChangeNotifier {
 
   final List<StreamSubscription> _subscriptions = [];
 
-  MoneyController({MoneyRepository? moneyRepo}) : _moneyRepo = moneyRepo ?? MoneyRepository() {
-     _init();
+  MoneyController({MoneyRepository? moneyRepo})
+    : _moneyRepo = moneyRepo ?? MoneyRepository() {
+    _init();
   }
 
   void _init() async {
@@ -44,64 +45,82 @@ class MoneyController extends ChangeNotifier {
   }
 
   void _refreshListeners() {
-    for (var s in _subscriptions) s.cancel();
+    for (var s in _subscriptions) {
+      s.cancel();
+    }
     _subscriptions.clear();
 
     // 1. Transactions for selected month
-    _subscriptions.add(_moneyRepo.watchTransactions(month: _selectedMonth).listen((data) {
-      _monthTransactions = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchTransactions(month: _selectedMonth).listen((data) {
+        _monthTransactions = data;
+        notifyListeners();
+      }),
+    );
 
     // 2. Monthly Income
-    _subscriptions.add(_moneyRepo.watchMonthlyTotal(_selectedMonth, 'income').listen((val) {
-      _monthlyIncome = val;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchMonthlyTotal(_selectedMonth, 'income').listen((val) {
+        _monthlyIncome = val;
+        notifyListeners();
+      }),
+    );
 
     // 3. Monthly Expense
-    _subscriptions.add(_moneyRepo.watchMonthlyTotal(_selectedMonth, 'expense').listen((val) {
-      _monthlyExpense = val;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchMonthlyTotal(_selectedMonth, 'expense').listen((val) {
+        _monthlyExpense = val;
+        notifyListeners();
+      }),
+    );
 
     // 4. Categories
-    _subscriptions.add(_moneyRepo.watchCategories().listen((data) {
-      _categories = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchCategories().listen((data) {
+        _categories = data;
+        notifyListeners();
+      }),
+    );
 
     // 5. Wallets
-    _subscriptions.add(_moneyRepo.watchWallets().listen((data) {
-      _wallets = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchWallets().listen((data) {
+        _wallets = data;
+        notifyListeners();
+      }),
+    );
 
     // 6. Savings Goals
-    _subscriptions.add(_moneyRepo.watchSavingsGoals().listen((data) {
-      _savingsGoals = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchSavingsGoals().listen((data) {
+        _savingsGoals = data;
+        notifyListeners();
+      }),
+    );
 
     // 7. Monthly Budgets
-    _subscriptions.add(_moneyRepo.watchCategoryBudgets(monthKey).listen((data) {
-      _monthlyBudgets = data;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _moneyRepo.watchCategoryBudgets(monthKey).listen((data) {
+        _monthlyBudgets = data;
+        notifyListeners();
+      }),
+    );
 
     // 8. Total Balance (watch all transactions)
-    _subscriptions.add(_moneyRepo.watchTransactions().listen((data) {
-      double bal = 0;
-      for (final tx in data) {
-        if (tx.type == 'income') {
-          bal += tx.amount;
-        } else {
-          bal -= tx.amount;
+    _subscriptions.add(
+      _moneyRepo.watchTransactions().listen((data) {
+        double bal = 0;
+        for (final tx in data) {
+          if (tx.type == 'income') {
+            bal += tx.amount;
+          } else {
+            bal -= tx.amount;
+          }
         }
-      }
-      _totalBalance = bal;
-      notifyListeners();
-    }));
+        _totalBalance = bal;
+        notifyListeners();
+      }),
+    );
   }
 
   void setMonth(DateTime month) {
@@ -144,8 +163,16 @@ class MoneyController extends ChangeNotifier {
   }
 
   // --- Savings Actions ---
-  Future<void> addSavingsGoal(String title, double target, DateTime? date) async {
-    await _moneyRepo.addSavingsGoal(title: title, targetAmount: target, targetDate: date);
+  Future<void> addSavingsGoal(
+    String title,
+    double target,
+    DateTime? date,
+  ) async {
+    await _moneyRepo.addSavingsGoal(
+      title: title,
+      targetAmount: target,
+      targetDate: date,
+    );
   }
 
   Future<void> adjustGoal(int id, double delta) async {

@@ -21,10 +21,22 @@ class _AppShellState extends State<AppShell> {
   int _currentIndex = 0;
 
   static const List<_TabInfo> _tabs = [
-    _TabInfo(label: 'Today', icon: Icons.today_outlined, activeIcon: Icons.today),
-    _TabInfo(label: 'Nutrition', icon: Icons.restaurant_outlined, activeIcon: Icons.restaurant),
+    _TabInfo(
+      label: 'Today',
+      icon: Icons.today_outlined,
+      activeIcon: Icons.today,
+    ),
+    _TabInfo(
+      label: 'Nutrition',
+      icon: Icons.restaurant_outlined,
+      activeIcon: Icons.restaurant,
+    ),
     // _TabInfo(label: 'Workout', icon: Icons.fitness_center_outlined, activeIcon: Icons.fitness_center),
-    _TabInfo(label: 'Money', icon: Icons.account_balance_wallet_outlined, activeIcon: Icons.account_balance_wallet),
+    _TabInfo(
+      label: 'Money',
+      icon: Icons.account_balance_wallet_outlined,
+      activeIcon: Icons.account_balance_wallet,
+    ),
   ];
 
   @override
@@ -38,34 +50,37 @@ class _AppShellState extends State<AppShell> {
     // We use IndexedStack to keep the state of each tab alive.
     return Scaffold(
       backgroundColor: NishTokens.background,
-      appBar: _currentIndex == 2 ? null : AppBar(
-        title: Text(_tabs[_currentIndex].label),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const SettingsScreen()),
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: _currentIndex == 2
+          ? null
+          : AppBar(
+              title: Text(_tabs[_currentIndex].label),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SettingsScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
       body: IndexedStack(
         index: _currentIndex,
-        children: const [
-          TodayScreen(),
-          NutritionScreen(),
-          MoneyScreen(),
-        ],
+        children: const [TodayScreen(), NutritionScreen(), MoneyScreen()],
       ),
       bottomNavigationBar: NavigationBarTheme(
         data: NavigationBarThemeData(
           indicatorColor: NishTokens.primary.withAlpha(51),
           labelTextStyle: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
-              return const TextStyle(color: NishTokens.primary, fontWeight: FontWeight.bold);
+              return const TextStyle(
+                color: NishTokens.primary,
+                fontWeight: FontWeight.bold,
+              );
             }
             return const TextStyle(color: NishTokens.textSecondary);
           }),
@@ -83,11 +98,13 @@ class _AppShellState extends State<AppShell> {
             setState(() => _currentIndex = index);
           },
           destinations: _tabs
-              .map((tab) => NavigationDestination(
-                    icon: Icon(tab.icon),
-                    selectedIcon: Icon(tab.activeIcon),
-                    label: tab.label,
-                  ))
+              .map(
+                (tab) => NavigationDestination(
+                  icon: Icon(tab.icon),
+                  selectedIcon: Icon(tab.activeIcon),
+                  label: tab.label,
+                ),
+              )
               .toList(),
         ),
       ),
@@ -117,7 +134,7 @@ class _OnboardingGateState extends State<_OnboardingGate> {
     final repo = context.read<UserRepository>();
     final hasData = await repo.hasExistingLogs();
     if (!mounted) return;
-    
+
     if (hasData) {
       setState(() {
         _checkingData = false;
@@ -148,11 +165,19 @@ class _OnboardingGateState extends State<_OnboardingGate> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.storage_rounded, size: 64, color: NishTokens.primary),
+                const Icon(
+                  Icons.storage_rounded,
+                  size: 64,
+                  color: NishTokens.primary,
+                ),
                 const SizedBox(height: 24),
                 const Text(
                   'Existing data found',
-                  style: TextStyle(color: NishTokens.textPrimary, fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: NishTokens.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 const Text(
@@ -167,8 +192,13 @@ class _OnboardingGateState extends State<_OnboardingGate> {
                     onPressed: () {
                       context.read<UserRepository>().markSetupComplete();
                     },
-                    style: ElevatedButton.styleFrom(backgroundColor: NishTokens.primary),
-                    child: const Text('Continue with Existing Data', style: TextStyle(color: Colors.white)),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: NishTokens.primary,
+                    ),
+                    child: const Text(
+                      'Continue with Existing Data',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -177,17 +207,20 @@ class _OnboardingGateState extends State<_OnboardingGate> {
                   child: OutlinedButton(
                     onPressed: () async {
                       await context.read<AppDatabase>().transaction(() async {
-                         final db = context.read<AppDatabase>();
-                         await db.delete(db.foodEntries).go();
-                         await db.delete(db.waterEntries).go();
-                         await db.delete(db.moneyTransactions).go();
-                         await db.delete(db.dailyCheckins).go();
-                         // Keep profile but reset setup flag if needed, 
-                         // but here the user wants a "Fresh Start".
+                        final db = context.read<AppDatabase>();
+                        await db.delete(db.foodEntries).go();
+                        await db.delete(db.waterEntries).go();
+                        await db.delete(db.moneyTransactions).go();
+                        await db.delete(db.dailyCheckins).go();
+                        // Keep profile but reset setup flag if needed,
+                        // but here the user wants a "Fresh Start".
                       });
                       setState(() => _showPrompt = false);
                     },
-                    child: const Text('Start Fresh (Wipe Data)', style: TextStyle(color: NishTokens.textPrimary)),
+                    child: const Text(
+                      'Start Fresh (Wipe Data)',
+                      style: TextStyle(color: NishTokens.textPrimary),
+                    ),
                   ),
                 ),
               ],

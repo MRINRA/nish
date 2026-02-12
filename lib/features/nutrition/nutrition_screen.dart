@@ -55,7 +55,7 @@ class _NutritionView extends StatelessWidget {
         children: [
           // Dashboard (Macros + Quick Add)
           NutritionDashboard(),
-          
+
           const Divider(height: 32),
 
           // Weekly Charts
@@ -75,28 +75,31 @@ class _NutritionView extends StatelessWidget {
                       );
                     },
                   );
-                }
+                },
               );
             },
           ),
-          
+
           const Divider(height: 32),
-          
+
           // Food Log
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Today\'s Log', style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Today\'s Log',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ],
             ),
           ),
           const SizedBox(height: 8),
           FoodLogList(), // REMOVED CONST
-          
+
           const Divider(height: 32),
-          
+
           // Water Log
           const WaterLogList(),
         ],

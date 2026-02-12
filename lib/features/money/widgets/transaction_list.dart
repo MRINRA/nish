@@ -62,13 +62,25 @@ class TransactionList extends StatelessWidget {
               context: context,
               builder: (context) => AlertDialog(
                 backgroundColor: NishTokens.surface,
-                title: const Text('Delete Transaction', style: TextStyle(color: NishTokens.textPrimary)),
-                content: const Text('Are you sure you want to delete this transaction?', style: TextStyle(color: NishTokens.textSecondary)),
+                title: const Text(
+                  'Delete Transaction',
+                  style: TextStyle(color: NishTokens.textPrimary),
+                ),
+                content: const Text(
+                  'Are you sure you want to delete this transaction?',
+                  style: TextStyle(color: NishTokens.textSecondary),
+                ),
                 actions: [
-                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Cancel'),
+                  ),
                   TextButton(
                     onPressed: () => Navigator.pop(context, true),
-                    child: const Text('Delete', style: TextStyle(color: NishTokens.expense)),
+                    child: const Text(
+                      'Delete',
+                      style: TextStyle(color: NishTokens.expense),
+                    ),
                   ),
                 ],
               ),

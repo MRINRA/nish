@@ -11,6 +11,7 @@ class FoodEntries extends Table {
   RealColumn get fatG => real().withDefault(const Constant(0.0))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
   TextColumn get notes => text().nullable()();
-  TextColumn get tags => text().nullable()(); // comma-separated: home, canteen, etc.
+  TextColumn get tags =>
+      text().nullable()(); // comma-separated: home, canteen, etc.
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }

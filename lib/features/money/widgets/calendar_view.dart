@@ -25,9 +25,18 @@ class _MoneyCalendarState extends State<MoneyCalendar> {
 
   @override
   Widget build(BuildContext context) {
-    final daysInMonth = DateUtils.getDaysInMonth(widget.controller.selectedMonth.year, widget.controller.selectedMonth.month);
-    final firstDayOffset = DateTime(widget.controller.selectedMonth.year, widget.controller.selectedMonth.month, 1).weekday % 7;
-    
+    final daysInMonth = DateUtils.getDaysInMonth(
+      widget.controller.selectedMonth.year,
+      widget.controller.selectedMonth.month,
+    );
+    final firstDayOffset =
+        DateTime(
+          widget.controller.selectedMonth.year,
+          widget.controller.selectedMonth.month,
+          1,
+        ).weekday %
+        7;
+
     // Group transactions by day
     final Map<int, List<MoneyTransaction>> dayMap = {};
     for (final tx in widget.controller.monthTransactions) {
@@ -39,9 +48,9 @@ class _MoneyCalendarState extends State<MoneyCalendar> {
       children: [
         // Calendar Grid
         _buildCalendarGrid(daysInMonth, firstDayOffset, dayMap),
-        
+
         const Divider(color: NishTokens.border, height: 1),
-        
+
         // Selected Day Details
         if (_selectedDay != null)
           Expanded(
@@ -64,68 +73,93 @@ class _MoneyCalendarState extends State<MoneyCalendar> {
     );
   }
 
-  Widget _buildCalendarGrid(int daysInMonth, int offset, Map<int, List<MoneyTransaction>> dayMap) {
+  Widget _buildCalendarGrid(
+    int daysInMonth,
+    int offset,
+    Map<int, List<MoneyTransaction>> dayMap,
+  ) {
     final weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-    
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: weekdays.map((d) => SizedBox(
-              width: 40, 
-              child: Text(
-                d, 
-                textAlign: TextAlign.center, 
-                style: const TextStyle(fontWeight: FontWeight.bold, color: NishTokens.textMuted, fontSize: 12),
-              ),
-            )).toList(),
+            children: weekdays
+                .map(
+                  (d) => SizedBox(
+                    width: 40,
+                    child: Text(
+                      d,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: NishTokens.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                )
+                .toList(),
           ),
           const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7, 
-              mainAxisSpacing: 8, 
+              crossAxisCount: 7,
+              mainAxisSpacing: 8,
               crossAxisSpacing: 8,
               childAspectRatio: 1,
             ),
             itemCount: daysInMonth + offset,
             itemBuilder: (context, index) {
               if (index < offset) return const SizedBox.shrink();
-              
+
               final day = index - offset + 1;
               final hasTransactions = dayMap.containsKey(day);
               final isSelected = _selectedDay?.day == day;
               final today = DateTime.now();
-              final isToday = today.day == day && 
-                              today.month == widget.controller.selectedMonth.month && 
-                              today.year == widget.controller.selectedMonth.year;
+              final isToday =
+                  today.day == day &&
+                  today.month == widget.controller.selectedMonth.month &&
+                  today.year == widget.controller.selectedMonth.year;
 
               return GestureDetector(
                 onTap: () {
                   setState(() {
-                    _selectedDay = DateTime(widget.controller.selectedMonth.year, widget.controller.selectedMonth.month, day);
+                    _selectedDay = DateTime(
+                      widget.controller.selectedMonth.year,
+                      widget.controller.selectedMonth.month,
+                      day,
+                    );
                   });
                 },
                 child: Container(
                   decoration: BoxDecoration(
                     color: isSelected ? NishTokens.primary.withAlpha(51) : null,
                     borderRadius: BorderRadius.circular(12),
-                    border: isToday 
-                        ? Border.all(color: NishTokens.primary, width: 2) 
-                        : (isSelected ? Border.all(color: NishTokens.primary.withAlpha(128)) : null),
+                    border: isToday
+                        ? Border.all(color: NishTokens.primary, width: 2)
+                        : (isSelected
+                              ? Border.all(
+                                  color: NishTokens.primary.withAlpha(128),
+                                )
+                              : null),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '$day', 
+                        '$day',
                         style: TextStyle(
-                          fontWeight: isToday ? FontWeight.bold : FontWeight.normal, 
-                          color: isSelected || isToday ? NishTokens.textPrimary : NishTokens.textSecondary,
+                          fontWeight: isToday
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                          color: isSelected || isToday
+                              ? NishTokens.textPrimary
+                              : NishTokens.textSecondary,
                           fontSize: 14,
                         ),
                       ),
@@ -134,7 +168,10 @@ class _MoneyCalendarState extends State<MoneyCalendar> {
                           margin: const EdgeInsets.only(top: 4),
                           width: 4,
                           height: 4,
-                          decoration: const BoxDecoration(color: NishTokens.primary, shape: BoxShape.circle),
+                          decoration: const BoxDecoration(
+                            color: NishTokens.primary,
+                            shape: BoxShape.circle,
+                          ),
                         ),
                     ],
                   ),
@@ -153,12 +190,20 @@ class _DayDetails extends StatelessWidget {
   final List<MoneyTransaction> transactions;
   final Future<void> Function(int) onDelete;
 
-  const _DayDetails({required this.date, required this.transactions, required this.onDelete});
+  const _DayDetails({
+    required this.date,
+    required this.transactions,
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final income = transactions.where((t) => t.type == 'income').fold(0.0, (s, t) => s + t.amount);
-    final expense = transactions.where((t) => t.type == 'expense').fold(0.0, (s, t) => s + t.amount);
+    final income = transactions
+        .where((t) => t.type == 'income')
+        .fold(0.0, (s, t) => s + t.amount);
+    final expense = transactions
+        .where((t) => t.type == 'expense')
+        .fold(0.0, (s, t) => s + t.amount);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,21 +214,33 @@ class _DayDetails extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                DateFormat('EEEE, MMM d').format(date), 
-                style: const TextStyle(color: NishTokens.textPrimary, fontSize: 16, fontWeight: FontWeight.bold),
+                DateFormat('EEEE, MMM d').format(date),
+                style: const TextStyle(
+                  color: NishTokens.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Row(
                 children: [
-                  if (income > 0) 
+                  if (income > 0)
                     Text(
-                      '+৳${NumberFormat('#,###').format(income)}', 
-                      style: const TextStyle(color: NishTokens.income, fontWeight: FontWeight.bold, fontSize: 13),
+                      '+৳${NumberFormat('#,###').format(income)}',
+                      style: const TextStyle(
+                        color: NishTokens.income,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
                     ),
                   if (income > 0 && expense > 0) const Text('  '),
-                  if (expense > 0) 
+                  if (expense > 0)
                     Text(
-                      '-৳${NumberFormat('#,###').format(expense)}', 
-                      style: const TextStyle(color: NishTokens.expense, fontWeight: FontWeight.bold, fontSize: 13),
+                      '-৳${NumberFormat('#,###').format(expense)}',
+                      style: const TextStyle(
+                        color: NishTokens.expense,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
                     ),
                 ],
               ),
@@ -191,14 +248,14 @@ class _DayDetails extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: transactions.isEmpty 
-            ? const Center(
-                child: Text(
-                  'No transactions for this day.',
-                  style: TextStyle(color: NishTokens.textMuted),
-                ),
-              )
-            : TransactionList(transactions: transactions),
+          child: transactions.isEmpty
+              ? const Center(
+                  child: Text(
+                    'No transactions for this day.',
+                    style: TextStyle(color: NishTokens.textMuted),
+                  ),
+                )
+              : TransactionList(transactions: transactions),
         ),
       ],
     );

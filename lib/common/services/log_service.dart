@@ -15,7 +15,7 @@ class AppLogService extends ChangeNotifier {
   AppLogService._internal();
 
   final Queue<LogEntry> _logs = Queue<LogEntry>();
-  
+
   List<LogEntry> get logs => _logs.toList().reversed.toList();
 
   void log(String type, String message) {

@@ -6,7 +6,9 @@ class WorkoutPlans extends Table {
   TextColumn get name => text()();
   TextColumn get sourceLink => text().nullable()(); // e.g. YouTube URL
   TextColumn get scheduleDays => text().nullable()(); // JSON array of day names
-  TextColumn get exercisesJson => text().withDefault(const Constant('[]'))(); // JSON array of exercise objects
+  TextColumn get exercisesJson => text().withDefault(
+    const Constant('[]'),
+  )(); // JSON array of exercise objects
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }

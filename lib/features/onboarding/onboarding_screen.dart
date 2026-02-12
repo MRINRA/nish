@@ -12,8 +12,8 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final userRepo = Provider.of<UserRepository>(context, listen: false);
-    
-    // We need TodayController to verify working tests. 
+
+    // We need TodayController to verify working tests.
     // Usually it's provided in TodayScreen, but here we need it globally or scoped to onboarding.
     return ChangeNotifierProvider(
       create: (_) => TodayController()..loadData(),
@@ -51,9 +51,11 @@ class _OnboardingViewState extends State<_OnboardingView> {
             LinearProgressIndicator(
               value: (controller.currentStep + 1) / 6,
               backgroundColor: Colors.grey.withAlpha(51),
-              valueColor: const AlwaysStoppedAnimation<Color>(NishTokens.primary),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                NishTokens.primary,
+              ),
             ),
-            
+
             Expanded(
               child: PageView(
                 controller: _pageCtrl,
@@ -68,7 +70,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
                 ],
               ),
             ),
-            
+
             // Navigation
             Padding(
               padding: const EdgeInsets.all(24.0),
@@ -79,23 +81,31 @@ class _OnboardingViewState extends State<_OnboardingView> {
                     TextButton(
                       onPressed: () {
                         controller.prevStep();
-                        _pageCtrl.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+                        _pageCtrl.previousPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
                       },
                       child: const Text('Back'),
                     )
                   else
                     const SizedBox.shrink(),
-                  
+
                   if (controller.currentStep < 5)
                     ElevatedButton(
                       onPressed: () {
                         // Logic to validate step before proceeding
                         if (_canProceed(controller)) {
                           controller.nextStep();
-                          _pageCtrl.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+                          _pageCtrl.nextPage(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                          );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Please complete this step first.')),
+                            const SnackBar(
+                              content: Text('Please complete this step first.'),
+                            ),
                           );
                         }
                       },
@@ -124,11 +134,11 @@ class _OnboardingViewState extends State<_OnboardingView> {
     }
     if (controller.currentStep == 4) {
       // Working test must be all green
-      return controller.isTestWaterDone && 
-             controller.isTestMealDone && 
-             controller.isTestExpenseDone && 
-             controller.isTestWorkoutDone;
+      return controller.isTestWaterDone &&
+          controller.isTestMealDone &&
+          controller.isTestExpenseDone &&
+          controller.isTestWorkoutDone;
     }
-    return true; 
+    return true;
   }
 }

@@ -6,10 +6,11 @@ import '../../../database/app_database.dart';
 
 class NutritionController extends ChangeNotifier {
   final NutritionRepository _repo = NutritionRepository();
-  
+
   // Streams
   Stream<int> get dailyWater => _repo.watchDailyWaterTotal();
-  Stream<List<WaterEntry>> get dailyWaterEntries => _repo.watchDailyWaterEntries();
+  Stream<List<WaterEntry>> get dailyWaterEntries =>
+      _repo.watchDailyWaterEntries();
   Stream<int> get dailyFoodCount => _repo.watchDailyFoodCount();
   Stream<List<FoodEntry>> get dailyFoodEntries => _repo.watchDailyFoodEntries();
   Stream<List<FoodEntry>> get recentMeals => _repo.watchRecentMeals();
@@ -25,7 +26,7 @@ class NutritionController extends ChangeNotifier {
   double _todayCarbs = 0;
   double _todayFat = 0;
   double _todayCalories = 0;
-  
+
   double get todayProtein => _todayProtein;
   double get todayCarbs => _todayCarbs;
   double get todayFat => _todayFat;
@@ -34,8 +35,9 @@ class NutritionController extends ChangeNotifier {
   Stream<Map<String, double>> get dailyMacros => _repo.watchDailyMacros();
   Stream<List<WaterEntry>> get weeklyWater => _repo.watchWeeklyWaterEntries();
   Stream<List<FoodEntry>> get weeklyFood => _repo.watchWeeklyFoodEntries();
-  Stream<List<DailyCheckin>> get weeklyCheckins => _checkinRepo.watchWeeklyCheckins();
-  
+  Stream<List<DailyCheckin>> get weeklyCheckins =>
+      _checkinRepo.watchWeeklyCheckins();
+
   final DailyCheckinRepository _checkinRepo = DailyCheckinRepository();
 
   final List<StreamSubscription> _subscriptions = [];
@@ -45,13 +47,15 @@ class NutritionController extends ChangeNotifier {
   }
 
   void _init() {
-    _subscriptions.add(_repo.watchDailyMacros().listen((macros) {
-      _todayProtein = macros['protein'] ?? 0;
-      _todayCarbs = macros['carbs'] ?? 0;
-      _todayFat = macros['fat'] ?? 0;
-      _todayCalories = macros['calories'] ?? 0;
-      notifyListeners();
-    }));
+    _subscriptions.add(
+      _repo.watchDailyMacros().listen((macros) {
+        _todayProtein = macros['protein'] ?? 0;
+        _todayCarbs = macros['carbs'] ?? 0;
+        _todayFat = macros['fat'] ?? 0;
+        _todayCalories = macros['calories'] ?? 0;
+        notifyListeners();
+      }),
+    );
   }
 
   Future<void> addWater(int ml) async {
@@ -62,7 +66,7 @@ class NutritionController extends ChangeNotifier {
       rethrow;
     }
   }
-  
+
   Future<void> deleteWater(int id) async {
     try {
       await _repo.deleteWaterEntry(id);
@@ -94,20 +98,20 @@ class NutritionController extends ChangeNotifier {
         tags: tags,
       );
     } catch (e) {
-       debugPrint('Error adding meal: $e');
-       rethrow;
+      debugPrint('Error adding meal: $e');
+      rethrow;
     }
   }
 
   Future<void> deleteMeal(int id) async {
-     try {
+    try {
       await _repo.deleteFoodEntry(id);
-     } catch (e) {
-       debugPrint('Error deleting meal: $e');
-       rethrow;
-     }
+    } catch (e) {
+      debugPrint('Error deleting meal: $e');
+      rethrow;
+    }
   }
-  
+
   Future<void> updateMeal(FoodEntry entry) async {
     try {
       await _repo.updateFoodEntry(entry);

@@ -16,15 +16,21 @@ class WaterLogList extends StatelessWidget {
       builder: (context, snapshot) {
         if (!snapshot.hasData) return const SizedBox();
         final entries = snapshot.data!;
-        
+
         if (entries.isEmpty) return const SizedBox();
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-              child: Text('Water History', style: Theme.of(context).textTheme.titleLarge),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
+              child: Text(
+                'Water History',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ),
             ListView.separated(
               shrinkWrap: true,
@@ -34,11 +40,18 @@ class WaterLogList extends StatelessWidget {
               itemBuilder: (context, index) {
                 final entry = entries[index];
                 return ListTile(
-                  leading: const Icon(Icons.water_drop, color: Colors.cyanAccent),
+                  leading: const Icon(
+                    Icons.water_drop,
+                    color: Colors.cyanAccent,
+                  ),
                   title: Text('${entry.ml} ml'),
                   subtitle: Text(DateFormat('hh:mm a').format(entry.entryTime)),
                   trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline, size: 20, color: Colors.grey),
+                    icon: const Icon(
+                      Icons.delete_outline,
+                      size: 20,
+                      color: Colors.grey,
+                    ),
                     onPressed: () => controller.deleteWater(entry.id),
                   ),
                 );

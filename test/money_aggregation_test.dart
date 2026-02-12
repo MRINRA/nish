@@ -20,16 +20,41 @@ void main() {
   group('Money Aggregation Tests', () {
     test('Calculates monthly totals correctly', () async {
       final now = DateTime.now();
-      
+
       // Add transactions
-      await repo.addTransaction(amount: 1000, type: 'income', category: 'Salary', entryTime: now);
-      await repo.addTransaction(amount: 500, type: 'income', category: 'Bonus', entryTime: now);
-      await repo.addTransaction(amount: 300, type: 'expense', category: 'Food', entryTime: now);
-      await repo.addTransaction(amount: 200, type: 'expense', category: 'Bills', entryTime: now);
+      await repo.addTransaction(
+        amount: 1000,
+        type: 'income',
+        category: 'Salary',
+        entryTime: now,
+      );
+      await repo.addTransaction(
+        amount: 500,
+        type: 'income',
+        category: 'Bonus',
+        entryTime: now,
+      );
+      await repo.addTransaction(
+        amount: 300,
+        type: 'expense',
+        category: 'Food',
+        entryTime: now,
+      );
+      await repo.addTransaction(
+        amount: 200,
+        type: 'expense',
+        category: 'Bills',
+        entryTime: now,
+      );
 
       // Add a transaction in another month
       final lastMonth = DateTime(now.year, now.month - 1, 1);
-      await repo.addTransaction(amount: 1000, type: 'income', category: 'Old', entryTime: lastMonth);
+      await repo.addTransaction(
+        amount: 1000,
+        type: 'income',
+        category: 'Old',
+        entryTime: lastMonth,
+      );
 
       // Verify current month totals
       final income = await repo.watchMonthlyTotal(now, 'income').first;

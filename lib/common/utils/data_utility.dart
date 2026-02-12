@@ -77,8 +77,9 @@ class DataUtility {
       await db.delete(db.routineItems).go();
       await db.delete(db.wallets).go();
       await db.delete(db.budgetCategories).go();
-      await (db.update(db.userProfiles)..where((t) => t.id.isNotNull()))
-          .write(const UserProfilesCompanion(isSetupComplete: Value(false)));
+      await (db.update(db.userProfiles)..where((t) => t.id.isNotNull())).write(
+        const UserProfilesCompanion(isSetupComplete: Value(false)),
+      );
     });
   }
 }

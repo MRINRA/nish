@@ -36,7 +36,7 @@ class TodaySummaryRow extends StatelessWidget {
               label: 'Water',
               color: AppColors.waterColor,
             ),
-             _SummaryItem(
+            _SummaryItem(
               icon: Icons.fitness_center,
               value: isWorkoutDone ? 'Done' : '-',
               label: 'Workout',
@@ -76,9 +76,9 @@ class _SummaryItem extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           value,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
         ),
         Text(
           label,

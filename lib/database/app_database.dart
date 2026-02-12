@@ -22,21 +22,23 @@ import 'tables/category_budget.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [
-  UserProfiles,
-  FoodEntries,
-  WaterEntries,
-  WorkoutPlans,
-  WorkoutSessions,
-  BodyMetrics,
-  MoneyTransactions,
-  BudgetCategories,
-  SavingsGoals,
-  DailyCheckins,
-  RoutineItems,
-  Wallets,
-  CategoryBudgets,
-])
+@DriftDatabase(
+  tables: [
+    UserProfiles,
+    FoodEntries,
+    WaterEntries,
+    WorkoutPlans,
+    WorkoutSessions,
+    BodyMetrics,
+    MoneyTransactions,
+    BudgetCategories,
+    SavingsGoals,
+    DailyCheckins,
+    RoutineItems,
+    Wallets,
+    CategoryBudgets,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -71,10 +73,10 @@ class AppDatabase extends _$AppDatabase {
         if (from < 3) {
           await m.createTable(wallets);
           await m.createTable(categoryBudgets);
-          
+
           // Add walletId and categoryId to moneyTransactions if they don't exist
           // MoneyTransactions currently has text category and nullable text wallet.
-          // We'll keep them as text for now to avoid breaking existing data, 
+          // We'll keep them as text for now to avoid breaking existing data,
           // but we might want to migrate them to IDs later.
           // The request said "Add tables if missing", so I'll just add the tables first.
         }

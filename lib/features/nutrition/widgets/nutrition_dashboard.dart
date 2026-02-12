@@ -49,7 +49,7 @@ class NutritionDashboard extends StatelessWidget {
                     unit: 'ml',
                     color: Colors.cyanAccent,
                   );
-                }
+                },
               ),
             ],
           ),
@@ -76,14 +76,16 @@ class NutritionDashboard extends StatelessWidget {
                   icon: Icons.egg_outlined,
                   label: '+Egg',
                   color: Colors.orangeAccent,
-                  onTap: () => _quickAddMeal(context, controller, 'Boiled Egg', 6, 70),
+                  onTap: () =>
+                      _quickAddMeal(context, controller, 'Boiled Egg', 6, 70),
                 ),
                 const SizedBox(width: 12),
                 _QuickAddButton(
                   icon: Icons.coffee_outlined,
                   label: '+Milk',
                   color: Colors.blueAccent,
-                  onTap: () => _quickAddMeal(context, controller, 'Milk 250ml', 8, 150),
+                  onTap: () =>
+                      _quickAddMeal(context, controller, 'Milk 250ml', 8, 150),
                 ),
               ],
             ),
@@ -93,7 +95,11 @@ class NutritionDashboard extends StatelessWidget {
     );
   }
 
-  void _quickAddWater(BuildContext context, NutritionController controller, int ml) {
+  void _quickAddWater(
+    BuildContext context,
+    NutritionController controller,
+    int ml,
+  ) {
     controller.addWater(ml);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -104,7 +110,13 @@ class NutritionDashboard extends StatelessWidget {
     );
   }
 
-  void _quickAddMeal(BuildContext context, NutritionController controller, String name, double p, double cal) {
+  void _quickAddMeal(
+    BuildContext context,
+    NutritionController controller,
+    String name,
+    double p,
+    double cal,
+  ) {
     controller.addMeal(name: name, protein: p, calories: cal);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -157,7 +169,11 @@ class _QuickAddButton extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               label,
-              style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13),
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+              ),
             ),
           ],
         ),
@@ -215,7 +231,11 @@ class _MacroRing extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           label,
-          style: const TextStyle(color: NishTokens.textSecondary, fontSize: 12, fontWeight: FontWeight.w600),
+          style: const TextStyle(
+            color: NishTokens.textSecondary,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
         Text(
           'Target: ${target.toInt()} $unit',

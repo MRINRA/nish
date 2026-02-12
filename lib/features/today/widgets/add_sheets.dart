@@ -42,7 +42,9 @@ class _AddMealFormState extends State<_AddMealForm> with ActionHandler {
           const SizedBox(height: 16),
           TextField(
             controller: _nameCtrl,
-            decoration: const InputDecoration(labelText: 'Food Name (e.g. Eggs)'),
+            decoration: const InputDecoration(
+              labelText: 'Food Name (e.g. Eggs)',
+            ),
             autofocus: true,
           ),
           const SizedBox(height: 12),
@@ -70,24 +72,33 @@ class _AddMealFormState extends State<_AddMealForm> with ActionHandler {
             listenable: widget.controller,
             builder: (context, _) {
               return ElevatedButton(
-                onPressed: widget.controller.isSaving ? null : () async {
-                  final name = _nameCtrl.text;
-                  if (name.isEmpty) return;
-                  
-                  await handleAction(
-                    context: context,
-                    action: () => widget.controller.addMeal(
-                      name,
-                      double.tryParse(_calsCtrl.text) ?? 0,
-                      double.tryParse(_protCtrl.text) ?? 0,
-                    ),
-                    successMessage: 'Meal added!',
-                    onSuccess: () => Navigator.pop(context),
-                  );
-                },
-                child: widget.controller.isSaving 
-                  ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : const Text('Add Meal'),
+                onPressed: widget.controller.isSaving
+                    ? null
+                    : () async {
+                        final name = _nameCtrl.text;
+                        if (name.isEmpty) return;
+
+                        await handleAction(
+                          context: context,
+                          action: () => widget.controller.addMeal(
+                            name,
+                            double.tryParse(_calsCtrl.text) ?? 0,
+                            double.tryParse(_protCtrl.text) ?? 0,
+                          ),
+                          successMessage: 'Meal added!',
+                          onSuccess: () => Navigator.pop(context),
+                        );
+                      },
+                child: widget.controller.isSaving
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text('Add Meal'),
               );
             },
           ),
@@ -135,14 +146,16 @@ class _WaterButton extends StatelessWidget with ActionHandler {
       builder: (context, _) {
         final isBusy = controller.isSaving;
         return InkWell(
-          onTap: isBusy ? null : () async {
-            await handleAction(
-              context: context,
-              action: () => controller.addWater(ml),
-              successMessage: 'Added ${ml}ml water!',
-              onSuccess: () => Navigator.pop(context),
-            );
-          },
+          onTap: isBusy
+              ? null
+              : () async {
+                  await handleAction(
+                    context: context,
+                    action: () => controller.addWater(ml),
+                    successMessage: 'Added ${ml}ml water!',
+                    onSuccess: () => Navigator.pop(context),
+                  );
+                },
           child: Opacity(
             opacity: isBusy ? 0.5 : 1.0,
             child: Column(
@@ -181,7 +194,13 @@ class _AddExpenseFormState extends State<_AddExpenseForm> with ActionHandler {
   final _noteCtrl = TextEditingController();
   String _category = 'Food';
 
-  final List<String> _categories = ['Food', 'Transport', 'Shopping', 'Bills', 'Other'];
+  final List<String> _categories = [
+    'Food',
+    'Transport',
+    'Shopping',
+    'Bills',
+    'Other',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +219,10 @@ class _AddExpenseFormState extends State<_AddExpenseForm> with ActionHandler {
           const SizedBox(height: 16),
           TextField(
             controller: _amountCtrl,
-            decoration: const InputDecoration(labelText: 'Amount (BDT)', prefixText: '৳ '),
+            decoration: const InputDecoration(
+              labelText: 'Amount (BDT)',
+              prefixText: '৳ ',
+            ),
             keyboardType: TextInputType.number,
             autofocus: true,
           ),
@@ -227,20 +249,33 @@ class _AddExpenseFormState extends State<_AddExpenseForm> with ActionHandler {
                   backgroundColor: AppColors.expenseColor,
                   foregroundColor: Colors.white,
                 ),
-                onPressed: widget.controller.isSaving ? null : () async {
-                  final amount = double.tryParse(_amountCtrl.text);
-                  if (amount == null) return;
-                  
-                  await handleAction(
-                    context: context,
-                    action: () => widget.controller.addExpense(amount, _category, _noteCtrl.text),
-                    successMessage: 'Expense added!',
-                    onSuccess: () => Navigator.pop(context),
-                  );
-                },
+                onPressed: widget.controller.isSaving
+                    ? null
+                    : () async {
+                        final amount = double.tryParse(_amountCtrl.text);
+                        if (amount == null) return;
+
+                        await handleAction(
+                          context: context,
+                          action: () => widget.controller.addExpense(
+                            amount,
+                            _category,
+                            _noteCtrl.text,
+                          ),
+                          successMessage: 'Expense added!',
+                          onSuccess: () => Navigator.pop(context),
+                        );
+                      },
                 child: widget.controller.isSaving
-                  ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : const Text('Add Expense'),
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text('Add Expense'),
               );
             },
           ),

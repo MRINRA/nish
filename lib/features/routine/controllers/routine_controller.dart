@@ -34,7 +34,7 @@ class RoutineController extends ChangeNotifier {
     _itemsSub = _routineRepo.watchRoutineItems().listen((items) async {
       if (items.isEmpty) {
         try {
-           await _routineRepo.getRoutineItems();
+          await _routineRepo.getRoutineItems();
         } catch (e) {
           debugPrint('Error importing routine items: $e');
         }
@@ -68,21 +68,21 @@ class RoutineController extends ChangeNotifier {
       notifyListeners();
     });
   }
-  
+
   Future<void> toggleItem(int id) async {
     _todayCheckin ??= await _checkinRepo.getTodayCheckin();
-    
+
     final newIds = List<int>.from(_completedIds);
     if (newIds.contains(id)) {
       newIds.remove(id);
     } else {
       newIds.add(id);
     }
-    
+
     // Calculate score: (completed / total) * 100
     final total = _items.length;
     final score = total > 0 ? ((newIds.length / total) * 100).round() : 0;
-    
+
     await _checkinRepo.updateRoutineItems(_todayCheckin!.id, newIds, score);
   }
 
@@ -93,7 +93,7 @@ class RoutineController extends ChangeNotifier {
   Future<void> deleteItem(int id) async {
     await _routineRepo.deleteRoutineItem(id);
   }
-  
+
   // Future<void> updateItem(...) - not yet in repo but required for editor
   // I will add it if needed or just skip update for now (User request: "edit items, reorder, add/remove")
   // I should add updateRoutineItem to repo.

@@ -4,8 +4,7 @@ import 'package:drift/drift.dart';
 class DailyCheckins extends Table {
   IntColumn get id => integer().autoIncrement()();
   DateTimeColumn get date => dateTime().unique()();
-  BoolColumn get workoutDone =>
-      boolean().withDefault(const Constant(false))();
+  BoolColumn get workoutDone => boolean().withDefault(const Constant(false))();
   IntColumn get routineFollowedScore => integer().nullable()(); // 0-100
   IntColumn get spendingScore => integer().nullable()(); // 0-100
   TextColumn get notes => text().nullable()();

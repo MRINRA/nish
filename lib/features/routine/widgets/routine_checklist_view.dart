@@ -18,7 +18,12 @@ class RoutineChecklistView extends StatelessWidget {
     final completed = controller.completedIds;
 
     if (items.isEmpty) {
-      return const Center(child: Text('No routine items. Go to Editor to add them.', style: TextStyle(color: NishTokens.textSecondary)));
+      return const Center(
+        child: Text(
+          'No routine items. Go to Editor to add them.',
+          style: TextStyle(color: NishTokens.textSecondary),
+        ),
+      );
     }
 
     final progress = items.isEmpty ? 0.0 : (completed.length / items.length);
@@ -38,8 +43,22 @@ class RoutineChecklistView extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Daily Adherence', style: TextStyle(color: NishTokens.textPrimary, fontWeight: FontWeight.bold, fontSize: 16)),
-                  Text('${(progress * 100).toInt()}%', style: const TextStyle(color: NishTokens.primary, fontWeight: FontWeight.bold, fontSize: 18)),
+                  const Text(
+                    'Daily Adherence',
+                    style: TextStyle(
+                      color: NishTokens.textPrimary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  Text(
+                    '${(progress * 100).toInt()}%',
+                    style: const TextStyle(
+                      color: NishTokens.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -51,7 +70,13 @@ class RoutineChecklistView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
               ),
               const SizedBox(height: 8),
-              Text('${completed.length} of ${items.length} items completed', style: const TextStyle(color: NishTokens.textMuted, fontSize: 12)),
+              Text(
+                '${completed.length} of ${items.length} items completed',
+                style: const TextStyle(
+                  color: NishTokens.textMuted,
+                  fontSize: 12,
+                ),
+              ),
             ],
           ),
         ),
@@ -59,7 +84,7 @@ class RoutineChecklistView extends StatelessWidget {
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             itemCount: items.length,
-          separatorBuilder: (context, index) => const SizedBox(height: 8),
+            separatorBuilder: (context, index) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final item = items[index];
               final isDone = completed.contains(item.id);
@@ -68,17 +93,30 @@ class RoutineChecklistView extends StatelessWidget {
                 onTap: () => controller.toggleItem(item.id),
                 borderRadius: BorderRadius.circular(16),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
-                    color: isDone ? NishTokens.primary.withAlpha(10) : NishTokens.surface,
+                    color: isDone
+                        ? NishTokens.primary.withAlpha(10)
+                        : NishTokens.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: isDone ? NishTokens.primary.withAlpha(30) : Colors.transparent),
+                    border: Border.all(
+                      color: isDone
+                          ? NishTokens.primary.withAlpha(30)
+                          : Colors.transparent,
+                    ),
                   ),
                   child: Row(
                     children: [
                       Icon(
-                        isDone ? Icons.check_circle : Icons.radio_button_unchecked,
-                        color: isDone ? NishTokens.primary : NishTokens.textMuted,
+                        isDone
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                        color: isDone
+                            ? NishTokens.primary
+                            : NishTokens.textMuted,
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -88,15 +126,24 @@ class RoutineChecklistView extends StatelessWidget {
                             Text(
                               item.title,
                               style: TextStyle(
-                                color: isDone ? NishTokens.textPrimary : NishTokens.textSecondary,
-                                fontWeight: isDone ? FontWeight.bold : FontWeight.normal,
-                                decoration: isDone ? TextDecoration.lineThrough : null,
+                                color: isDone
+                                    ? NishTokens.textPrimary
+                                    : NishTokens.textSecondary,
+                                fontWeight: isDone
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                                decoration: isDone
+                                    ? TextDecoration.lineThrough
+                                    : null,
                               ),
                             ),
                             if (item.subtitle != null)
                               Text(
                                 item.subtitle!,
-                                style: TextStyle(color: NishTokens.textMuted, fontSize: 12),
+                                style: TextStyle(
+                                  color: NishTokens.textMuted,
+                                  fontSize: 12,
+                                ),
                               ),
                           ],
                         ),

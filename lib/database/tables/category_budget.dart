@@ -10,6 +10,6 @@ class CategoryBudgets extends Table {
 
   @override
   List<Set<Column>> get uniqueKeys => [
-        {categoryId, monthKey}
-      ];
+    {categoryId, monthKey},
+  ];
 }

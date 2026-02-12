@@ -12,8 +12,10 @@ class UserProfiles extends Table {
   RealColumn get proteinGoalG => real().nullable()();
   RealColumn get waterGoalMl => real().withDefault(const Constant(2000.0))();
   RealColumn get savingsGoal => real().nullable()();
-  TextColumn get preferredLanguage => text().withDefault(const Constant('en'))();
-  BoolColumn get isSetupComplete => boolean().withDefault(const Constant(false))();
+  TextColumn get preferredLanguage =>
+      text().withDefault(const Constant('en'))();
+  BoolColumn get isSetupComplete =>
+      boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }

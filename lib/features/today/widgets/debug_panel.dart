@@ -28,11 +28,20 @@ class DebugPanel extends StatelessWidget with ActionHandler {
         padding: const EdgeInsets.all(16),
         children: [
           _SectionHeader(title: 'Live Totals'),
-          _DebugTile(label: 'Meals logged', value: '${controller.todayFoodCount}'),
+          _DebugTile(
+            label: 'Meals logged',
+            value: '${controller.todayFoodCount}',
+          ),
           _DebugTile(label: 'Water ml', value: '${controller.todayWaterMl} ml'),
-          _DebugTile(label: 'Expense BDT', value: '৳${controller.todayExpenseTotal}'),
-          _DebugTile(label: 'Workout', value: controller.checkin?.workoutDone == true ? 'DONE' : 'PENDING'),
-          
+          _DebugTile(
+            label: 'Expense BDT',
+            value: '৳${controller.todayExpenseTotal}',
+          ),
+          _DebugTile(
+            label: 'Workout',
+            value: controller.checkin?.workoutDone == true ? 'DONE' : 'PENDING',
+          ),
+
           const Divider(height: 32),
           _SectionHeader(title: 'Actions'),
           Wrap(
@@ -51,7 +60,10 @@ class DebugPanel extends StatelessWidget with ActionHandler {
               ElevatedButton.icon(
                 icon: const Icon(Icons.dangerous),
                 label: const Text('Clear All'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade900, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red.shade900,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: () => _clearAllData(context),
               ),
             ],
@@ -65,36 +77,46 @@ class DebugPanel extends StatelessWidget with ActionHandler {
               color: Colors.black12,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: logService.logs.isEmpty 
-              ? const Center(child: Text('No logs yet'))
-              : ListView.separated(
-                  padding: const EdgeInsets.all(8),
-                  itemCount: logService.logs.length,
-                  separatorBuilder: (context, index) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final log = logService.logs[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${log.timestamp.hour}:${log.timestamp.minute}:${log.timestamp.second} [${log.type}]',
-                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-                          ),
-                          Text(log.message, style: const TextStyle(fontSize: 12)),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+            child: logService.logs.isEmpty
+                ? const Center(child: Text('No logs yet'))
+                : ListView.separated(
+                    padding: const EdgeInsets.all(8),
+                    itemCount: logService.logs.length,
+                    separatorBuilder: (context, index) =>
+                        const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final log = logService.logs[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${log.timestamp.hour}:${log.timestamp.minute}:${log.timestamp.second} [${log.type}]',
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              log.message,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _seedDemoData(BuildContext context, TodayController controller) async {
+  Future<void> _seedDemoData(
+    BuildContext context,
+    TodayController controller,
+  ) async {
     await handleAction(
       context: context,
       action: () async {
@@ -102,22 +124,31 @@ class DebugPanel extends StatelessWidget with ActionHandler {
         await controller.addWater(500);
         await controller.addExpense(150, 'Food', 'Demo seed');
         if (controller.checkin?.workoutDone == false) {
-           await controller.toggleWorkout();
+          await controller.toggleWorkout();
         }
       },
       successMessage: 'Demo data seeded for today!',
     );
   }
 
-  Future<void> _resetToday(BuildContext context, TodayController controller) async {
+  Future<void> _resetToday(
+    BuildContext context,
+    TodayController controller,
+  ) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Reset Today?'),
         content: const Text('Delete today\'s meals, water, and expenses?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Reset', style: TextStyle(color: Colors.red))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Reset', style: TextStyle(color: Colors.red)),
+          ),
         ],
       ),
     );
@@ -141,14 +172,23 @@ class DebugPanel extends StatelessWidget with ActionHandler {
           children: [
             const Text('This is irreversible. Type "DELETE" to confirm.'),
             const SizedBox(height: 16),
-            TextField(controller: textCtrl, decoration: const InputDecoration(hintText: 'DELETE')),
+            TextField(
+              controller: textCtrl,
+              decoration: const InputDecoration(hintText: 'DELETE'),
+            ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, textCtrl.text == 'DELETE'),
-            child: const Text('DESTROY ALL', style: TextStyle(color: Colors.red)),
+            child: const Text(
+              'DESTROY ALL',
+              style: TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -159,7 +199,7 @@ class DebugPanel extends StatelessWidget with ActionHandler {
         context: context,
         action: () async {
           final db = AppDatabase.instance;
-          // Destructive but ordered. 
+          // Destructive but ordered.
           // Drift transaction for clearing everything.
           await db.transaction(() async {
             await db.delete(db.foodEntries).go();
@@ -188,7 +228,11 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blueGrey),
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: Colors.blueGrey,
+        ),
       ),
     );
   }
@@ -207,7 +251,13 @@ class _DebugTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
-          Text(value, style: const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.bold)),
+          Text(
+            value,
+            style: const TextStyle(
+              fontFamily: 'monospace',
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     );

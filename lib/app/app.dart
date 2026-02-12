@@ -17,7 +17,8 @@ class NishApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AppLogService()),
         Provider(create: (_) => UserRepository()),
         StreamProvider<UserProfile?>(
-          create: (context) => context.read<UserRepository>().watchUserProfile(),
+          create: (context) =>
+              context.read<UserRepository>().watchUserProfile(),
           initialData: null,
         ),
       ],

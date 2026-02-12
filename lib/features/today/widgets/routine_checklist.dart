@@ -10,10 +10,12 @@ class RoutineChecklist extends StatelessWidget {
     return Consumer<TodayController>(
       builder: (context, controller, child) {
         if (controller.isLoading) {
-          return const Center(child: Padding(
-            padding: EdgeInsets.all(16.0),
-            child: CircularProgressIndicator(),
-          ));
+          return const Center(
+            child: Padding(
+              padding: EdgeInsets.all(16.0),
+              child: CircularProgressIndicator(),
+            ),
+          );
         }
 
         final items = controller.routineItems;
@@ -22,12 +24,15 @@ class RoutineChecklist extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
               child: Text(
                 'Today\'s Routine',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
             ListView.builder(
@@ -36,7 +41,9 @@ class RoutineChecklist extends StatelessWidget {
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final item = items[index];
-                final isChecked = controller.completedRoutineIds.contains(item.id);
+                final isChecked = controller.completedRoutineIds.contains(
+                  item.id,
+                );
 
                 return CheckboxListTile(
                   title: Text(

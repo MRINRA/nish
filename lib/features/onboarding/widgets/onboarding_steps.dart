@@ -45,7 +45,10 @@ class WelcomeStep extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Offline-first. No login. Your data stays on your device.',
-                    style: TextStyle(color: NishTokens.textPrimary, fontSize: 13),
+                    style: TextStyle(
+                      color: NishTokens.textPrimary,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],
@@ -72,9 +75,12 @@ class ProfileStep extends StatelessWidget {
         children: [
           Text('Profile Basics', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
-          const Text('Help us personalize your experience.', style: TextStyle(color: NishTokens.textSecondary)),
+          const Text(
+            'Help us personalize your experience.',
+            style: TextStyle(color: NishTokens.textSecondary),
+          ),
           const SizedBox(height: 32),
-          
+
           TextField(
             onChanged: (v) => controller.name = v,
             decoration: const InputDecoration(
@@ -85,12 +91,13 @@ class ProfileStep extends StatelessWidget {
             style: const TextStyle(color: NishTokens.textPrimary),
           ),
           const SizedBox(height: 24),
-          
+
           Row(
             children: [
               Expanded(
                 child: TextField(
-                  onChanged: (v) => controller.heightCm = double.tryParse(v) ?? 170.0,
+                  onChanged: (v) =>
+                      controller.heightCm = double.tryParse(v) ?? 170.0,
                   decoration: const InputDecoration(
                     labelText: 'Height (cm)',
                     hintText: '170',
@@ -103,7 +110,8 @@ class ProfileStep extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: TextField(
-                  onChanged: (v) => controller.startingWeightKg = double.tryParse(v) ?? 70.0,
+                  onChanged: (v) =>
+                      controller.startingWeightKg = double.tryParse(v) ?? 70.0,
                   decoration: const InputDecoration(
                     labelText: 'Weight (kg)',
                     hintText: '70',
@@ -139,9 +147,12 @@ class _TargetsStepState extends State<TargetsStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Set Your Targets', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Set Your Targets',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 32),
-          
+
           _GoalSlider(
             label: 'Daily Protein Goal',
             value: controller.proteinGoalG,
@@ -150,7 +161,7 @@ class _TargetsStepState extends State<TargetsStep> {
             unit: 'g',
             onChanged: (v) => setState(() => controller.proteinGoalG = v),
           ),
-          
+
           const SizedBox(height: 32),
           _GoalSlider(
             label: 'Daily Water Goal',
@@ -160,12 +171,16 @@ class _TargetsStepState extends State<TargetsStep> {
             unit: 'ml',
             onChanged: (v) => setState(() => controller.waterGoalMl = v),
           ),
-          
+
           const SizedBox(height: 32),
-          Text('Monthly Savings Goal (Optional)', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            'Monthly Savings Goal (Optional)',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 12),
           TextField(
-            onChanged: (v) => controller.savingsGoal = double.tryParse(v) ?? 10000.0,
+            onChanged: (v) =>
+                controller.savingsGoal = double.tryParse(v) ?? 10000.0,
             decoration: const InputDecoration(
               prefixText: '৳ ',
               hintText: '10000',
@@ -204,8 +219,20 @@ class _GoalSlider extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(color: NishTokens.textSecondary, fontWeight: FontWeight.bold)),
-            Text('${value.toInt()} $unit', style: const TextStyle(color: NishTokens.primary, fontWeight: FontWeight.bold)),
+            Text(
+              label,
+              style: const TextStyle(
+                color: NishTokens.textSecondary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              '${value.toInt()} $unit',
+              style: const TextStyle(
+                color: NishTokens.primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
         Slider(
@@ -232,7 +259,11 @@ class PermissionStep extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.notifications_active_outlined, size: 80, color: Colors.orange),
+          const Icon(
+            Icons.notifications_active_outlined,
+            size: 80,
+            color: Colors.orange,
+          ),
           const SizedBox(height: 32),
           Text('Stay on track', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
@@ -246,7 +277,9 @@ class PermissionStep extends StatelessWidget {
             onPressed: () {
               // Trigger permission request logic placeholder
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Notification permission requested.')),
+                const SnackBar(
+                  content: Text('Notification permission requested.'),
+                ),
               );
             },
             icon: const Icon(Icons.check),
@@ -272,14 +305,17 @@ class WorkingTestStep extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Working Verification', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Working Verification',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           const Text(
             'Test that data is persisting and the UI is updating reactively.',
             style: TextStyle(color: NishTokens.textSecondary),
           ),
           const SizedBox(height: 32),
-          
+
           _TestItem(
             label: 'Add Water +250ml',
             isDone: controller.isTestWaterDone,
@@ -300,19 +336,29 @@ class WorkingTestStep extends StatelessWidget {
             isDone: controller.isTestWorkoutDone,
             onTap: () => todayCtrl.toggleWorkout(),
           ),
-          
+
           const SizedBox(height: 24),
-          if (!controller.isTestWaterDone || !controller.isTestMealDone || !controller.isTestExpenseDone || !controller.isTestWorkoutDone)
+          if (!controller.isTestWaterDone ||
+              !controller.isTestMealDone ||
+              !controller.isTestExpenseDone ||
+              !controller.isTestWorkoutDone)
             const Padding(
               padding: EdgeInsets.all(12),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline, size: 16, color: NishTokens.textMuted),
+                  Icon(
+                    Icons.info_outline,
+                    size: 16,
+                    color: NishTokens.textMuted,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Complete all 4 checks to proceed.',
-                      style: TextStyle(color: NishTokens.textMuted, fontSize: 12),
+                      style: TextStyle(
+                        color: NishTokens.textMuted,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ],
@@ -329,7 +375,11 @@ class _TestItem extends StatelessWidget {
   final bool isDone;
   final VoidCallback onTap;
 
-  const _TestItem({required this.label, required this.isDone, required this.onTap});
+  const _TestItem({
+    required this.label,
+    required this.isDone,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -355,15 +405,15 @@ class _TestItem extends StatelessWidget {
             fontSize: 14,
           ),
         ),
-        trailing: isDone 
-          ? const Icon(Icons.verified, color: Colors.blue, size: 20)
-          : OutlinedButton(
-              onPressed: onTap,
-              style: OutlinedButton.styleFrom(
-                visualDensity: VisualDensity.compact,
+        trailing: isDone
+            ? const Icon(Icons.verified, color: Colors.blue, size: 20)
+            : OutlinedButton(
+                onPressed: onTap,
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                ),
+                child: const Text('Run'),
               ),
-              child: const Text('Run'),
-            ),
       ),
     );
   }
@@ -384,7 +434,9 @@ class FinishStep extends StatelessWidget {
           const SizedBox(height: 40),
           Text(
             'Ready to Go!',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           const Text(
@@ -395,7 +447,10 @@ class FinishStep extends StatelessWidget {
           const SizedBox(height: 32),
           const Text(
             'Tap Finish to start your journey.',
-            style: TextStyle(color: NishTokens.primary, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              color: NishTokens.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),

@@ -20,7 +20,10 @@ class RoutineScreen extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: NishTokens.background,
             elevation: 0,
-            title: const Text('Routine Plan', style: TextStyle(color: NishTokens.textPrimary)),
+            title: const Text(
+              'Routine Plan',
+              style: TextStyle(color: NishTokens.textPrimary),
+            ),
             iconTheme: const IconThemeData(color: NishTokens.textPrimary),
             bottom: const TabBar(
               labelColor: NishTokens.primary,

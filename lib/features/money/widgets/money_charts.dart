@@ -87,7 +87,7 @@ class MoneySpendChart extends StatelessWidget {
     return data.asMap().entries.map((entry) {
       final index = entry.key;
       final item = entry.value;
-      
+
       return PieChartSectionData(
         color: _getColor(index),
         value: item.value,
@@ -100,7 +100,7 @@ class MoneySpendChart extends StatelessWidget {
   Widget _buildLegend() {
     final sortedData = spendByCategory.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    
+
     final top3 = sortedData.take(3).toList();
 
     return Column(

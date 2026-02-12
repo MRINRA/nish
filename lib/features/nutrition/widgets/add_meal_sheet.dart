@@ -26,10 +26,16 @@ class _AddMealSheetState extends State<AddMealSheet> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.entry?.itemName);
-    _proteinController = TextEditingController(text: widget.entry?.proteinG.toString());
-    _carbsController = TextEditingController(text: widget.entry?.carbsG.toString());
+    _proteinController = TextEditingController(
+      text: widget.entry?.proteinG.toString(),
+    );
+    _carbsController = TextEditingController(
+      text: widget.entry?.carbsG.toString(),
+    );
     _fatController = TextEditingController(text: widget.entry?.fatG.toString());
-    _calController = TextEditingController(text: widget.entry?.calories?.toString());
+    _calController = TextEditingController(
+      text: widget.entry?.calories?.toString(),
+    );
     _notesController = TextEditingController(text: widget.entry?.notes);
     _tagsController = TextEditingController(text: widget.entry?.tags);
   }
@@ -52,7 +58,9 @@ class _AddMealSheetState extends State<AddMealSheet> {
     return Container(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
-        left: 16, right: 16, top: 16,
+        left: 16,
+        right: 16,
+        top: 16,
       ),
       decoration: const BoxDecoration(
         color: NishTokens.surface,
@@ -68,10 +76,17 @@ class _AddMealSheetState extends State<AddMealSheet> {
               children: [
                 Text(
                   widget.entry == null ? 'Log Meal' : 'Edit Meal',
-                  style: const TextStyle(color: NishTokens.textPrimary, fontSize: 20, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    color: NishTokens.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, color: NishTokens.textSecondary),
+                  icon: const Icon(
+                    Icons.close,
+                    color: NishTokens.textSecondary,
+                  ),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -88,9 +103,15 @@ class _AddMealSheetState extends State<AddMealSheet> {
               autofocus: widget.entry == null,
             ),
             const SizedBox(height: 12),
-            
+
             if (widget.entry == null) ...[
-              const Text('Recent Foods', style: TextStyle(color: NishTokens.textSecondary, fontWeight: FontWeight.bold)),
+              const Text(
+                'Recent Foods',
+                style: TextStyle(
+                  color: NishTokens.textSecondary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 8),
               SizedBox(
                 height: 40,
@@ -98,27 +119,46 @@ class _AddMealSheetState extends State<AddMealSheet> {
                   stream: controller.recentMeals,
                   builder: (context, snapshot) {
                     final recent = snapshot.data ?? [];
-                    if (recent.isEmpty) return const Text('No recent items', style: TextStyle(color: NishTokens.textMuted, fontSize: 12));
-                    
+                    if (recent.isEmpty) {
+                      return const Text(
+                        'No recent items',
+                        style: TextStyle(
+                          color: NishTokens.textMuted,
+                          fontSize: 12,
+                        ),
+                      );
+                    }
+
                     // Distinct by name
                     final distinctRecent = <String, FoodEntry>{};
                     for (var r in recent) {
-                      if (!distinctRecent.containsKey(r.itemName)) distinctRecent[r.itemName] = r;
+                      if (!distinctRecent.containsKey(r.itemName)) {
+                        distinctRecent[r.itemName] = r;
+                      }
                     }
 
                     return ListView(
                       scrollDirection: Axis.horizontal,
-                      children: distinctRecent.values.map((r) => Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: ActionChip(
-                          label: Text(r.itemName),
-                          onPressed: () => _fillFromRecent(r),
-                          backgroundColor: NishTokens.primary.withAlpha(20),
-                          labelStyle: const TextStyle(color: NishTokens.primary, fontSize: 12),
-                        ),
-                      )).toList(),
+                      children: distinctRecent.values
+                          .map(
+                            (r) => Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: ActionChip(
+                                label: Text(r.itemName),
+                                onPressed: () => _fillFromRecent(r),
+                                backgroundColor: NishTokens.primary.withAlpha(
+                                  20,
+                                ),
+                                labelStyle: const TextStyle(
+                                  color: NishTokens.primary,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
                     );
-                  }
+                  },
                 ),
               ),
               const SizedBox(height: 16),
@@ -129,7 +169,10 @@ class _AddMealSheetState extends State<AddMealSheet> {
                 Expanded(
                   child: TextField(
                     controller: _proteinController,
-                    decoration: const InputDecoration(labelText: 'Protein (g)', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Protein (g)',
+                      border: OutlineInputBorder(),
+                    ),
                     keyboardType: TextInputType.number,
                     style: const TextStyle(color: NishTokens.textPrimary),
                   ),
@@ -138,7 +181,10 @@ class _AddMealSheetState extends State<AddMealSheet> {
                 Expanded(
                   child: TextField(
                     controller: _calController,
-                    decoration: const InputDecoration(labelText: 'Calories', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Calories',
+                      border: OutlineInputBorder(),
+                    ),
                     keyboardType: TextInputType.number,
                     style: const TextStyle(color: NishTokens.textPrimary),
                   ),
@@ -151,7 +197,10 @@ class _AddMealSheetState extends State<AddMealSheet> {
                 Expanded(
                   child: TextField(
                     controller: _carbsController,
-                    decoration: const InputDecoration(labelText: 'Carbs (g)', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Carbs (g)',
+                      border: OutlineInputBorder(),
+                    ),
                     keyboardType: TextInputType.number,
                     style: const TextStyle(color: NishTokens.textPrimary),
                   ),
@@ -160,7 +209,10 @@ class _AddMealSheetState extends State<AddMealSheet> {
                 Expanded(
                   child: TextField(
                     controller: _fatController,
-                    decoration: const InputDecoration(labelText: 'Fat (g)', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Fat (g)',
+                      border: OutlineInputBorder(),
+                    ),
                     keyboardType: TextInputType.number,
                     style: const TextStyle(color: NishTokens.textPrimary),
                   ),
@@ -170,13 +222,19 @@ class _AddMealSheetState extends State<AddMealSheet> {
             const SizedBox(height: 12),
             TextField(
               controller: _tagsController,
-              decoration: const InputDecoration(labelText: 'Tags (comma separated)', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Tags (comma separated)',
+                border: OutlineInputBorder(),
+              ),
               style: const TextStyle(color: NishTokens.textPrimary),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _notesController,
-              decoration: const InputDecoration(labelText: 'Notes', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Notes',
+                border: OutlineInputBorder(),
+              ),
               style: const TextStyle(color: NishTokens.textPrimary),
               maxLines: 2,
             ),
@@ -185,7 +243,9 @@ class _AddMealSheetState extends State<AddMealSheet> {
               onPressed: () {
                 final name = _nameController.text.trim();
                 if (name.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please enter a food name')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Please enter a food name')),
+                  );
                   return;
                 }
 
@@ -221,16 +281,28 @@ class _AddMealSheetState extends State<AddMealSheet> {
                 }
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(widget.entry == null ? 'Meal Logged!' : 'Meal Updated!')),
+                  SnackBar(
+                    content: Text(
+                      widget.entry == null ? 'Meal Logged!' : 'Meal Updated!',
+                    ),
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: NishTokens.primary,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.all(16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: Text(widget.entry == null ? 'Save Meal' : 'Update Meal', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              child: Text(
+                widget.entry == null ? 'Save Meal' : 'Update Meal',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
             const SizedBox(height: 32),
           ],

@@ -28,9 +28,9 @@ class QuickActionGrid extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Text(
               'Quick Actions',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           GridView.count(
@@ -98,7 +98,9 @@ class _ActionButton extends StatelessWidget {
         label: Text(label, style: TextStyle(color: color)),
         style: OutlinedButton.styleFrom(
           side: BorderSide(color: color.withAlpha(128)),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     }

@@ -22,7 +22,8 @@ class MoneyScreen extends StatefulWidget {
   State<MoneyScreen> createState() => _MoneyScreenState();
 }
 
-class _MoneyScreenState extends State<MoneyScreen> with SingleTickerProviderStateMixin {
+class _MoneyScreenState extends State<MoneyScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -69,7 +70,7 @@ class _MoneyScreenState extends State<MoneyScreen> with SingleTickerProviderStat
                   const SizedBox(height: 16),
                   _PillTabBar(tabController: _tabController),
                   const SizedBox(height: 12),
-                  
+
                   // 2. Scrollable Content
                   Expanded(
                     child: TabBarView(
@@ -90,7 +91,9 @@ class _MoneyScreenState extends State<MoneyScreen> with SingleTickerProviderStat
               onPressed: () => showAddTransactionSheet(context, controller),
               backgroundColor: NishTokens.primary,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: const Icon(Icons.add, size: 28),
             ),
           );
@@ -131,11 +134,17 @@ class _MoneyAppBar extends StatelessWidget {
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.show_chart, color: NishTokens.textSecondary),
+              icon: const Icon(
+                Icons.show_chart,
+                color: NishTokens.textSecondary,
+              ),
               onPressed: onInsightsTap,
             ),
             IconButton(
-              icon: const Icon(Icons.settings_outlined, color: NishTokens.textSecondary),
+              icon: const Icon(
+                Icons.settings_outlined,
+                color: NishTokens.textSecondary,
+              ),
               onPressed: onSettingsTap,
             ),
           ],
@@ -149,10 +158,7 @@ class _MonthRow extends StatelessWidget {
   final DateTime selectedMonth;
   final ValueChanged<DateTime> onMonthChanged;
 
-  const _MonthRow({
-    required this.selectedMonth,
-    required this.onMonthChanged,
-  });
+  const _MonthRow({required this.selectedMonth, required this.onMonthChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -164,8 +170,13 @@ class _MonthRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           IconButton(
-            icon: const Icon(Icons.chevron_left, color: NishTokens.textSecondary),
-            onPressed: () => onMonthChanged(DateTime(selectedMonth.year, selectedMonth.month - 1)),
+            icon: const Icon(
+              Icons.chevron_left,
+              color: NishTokens.textSecondary,
+            ),
+            onPressed: () => onMonthChanged(
+              DateTime(selectedMonth.year, selectedMonth.month - 1),
+            ),
           ),
           InkWell(
             onTap: () async {
@@ -191,8 +202,13 @@ class _MonthRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.chevron_right, color: NishTokens.textSecondary),
-            onPressed: () => onMonthChanged(DateTime(selectedMonth.year, selectedMonth.month + 1)),
+            icon: const Icon(
+              Icons.chevron_right,
+              color: NishTokens.textSecondary,
+            ),
+            onPressed: () => onMonthChanged(
+              DateTime(selectedMonth.year, selectedMonth.month + 1),
+            ),
           ),
         ],
       ),
@@ -223,7 +239,10 @@ class _PillTabBar extends StatelessWidget {
         labelColor: Colors.white,
         unselectedLabelColor: NishTokens.textSecondary,
         labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-        unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal, fontSize: 13),
+        unselectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.normal,
+          fontSize: 13,
+        ),
         tabs: const [
           Tab(text: 'Dashboard'),
           Tab(text: 'Calendar'),
@@ -244,7 +263,7 @@ class _DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final spendMap = controller.getSpendByCategory();
     final budgets = controller.monthlyBudgets;
-    
+
     int overLimitCount = 0;
     for (final cat in controller.categories) {
       final spend = spendMap[cat.name] ?? 0.0;
@@ -273,7 +292,11 @@ class _DashboardView extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.warning_amber_rounded, color: NishTokens.expense, size: 20),
+                const Icon(
+                  Icons.warning_amber_rounded,
+                  color: NishTokens.expense,
+                  size: 20,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -281,11 +304,18 @@ class _DashboardView extends StatelessWidget {
                     children: [
                       const Text(
                         'Budget Health',
-                        style: TextStyle(color: NishTokens.expense, fontWeight: FontWeight.bold, fontSize: 14),
+                        style: TextStyle(
+                          color: NishTokens.expense,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                       ),
                       Text(
                         '$overLimitCount categories are over limit!',
-                        style: TextStyle(color: NishTokens.expense.withAlpha(204), fontSize: 12),
+                        style: TextStyle(
+                          color: NishTokens.expense.withAlpha(204),
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                   ),
@@ -338,7 +368,12 @@ class _DashboardView extends StatelessWidget {
               if (controller.monthTransactions.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 40),
-                  child: Center(child: Text('No transactions yet.', style: TextStyle(color: NishTokens.textMuted))),
+                  child: Center(
+                    child: Text(
+                      'No transactions yet.',
+                      style: TextStyle(color: NishTokens.textMuted),
+                    ),
+                  ),
                 )
               else
                 TransactionList(
@@ -371,10 +406,18 @@ class _TransactionsListViewState extends State<_TransactionsListView> {
   Widget build(BuildContext context) {
     var transactions = widget.controller.monthTransactions;
     if (_searchCtrl.text.isNotEmpty) {
-      transactions = transactions.where((t) => 
-        (t.note?.toLowerCase().contains(_searchCtrl.text.toLowerCase()) ?? false) ||
-        t.category.toLowerCase().contains(_searchCtrl.text.toLowerCase())
-      ).toList();
+      transactions = transactions
+          .where(
+            (t) =>
+                (t.note?.toLowerCase().contains(
+                      _searchCtrl.text.toLowerCase(),
+                    ) ??
+                    false) ||
+                t.category.toLowerCase().contains(
+                  _searchCtrl.text.toLowerCase(),
+                ),
+          )
+          .toList();
     }
 
     return Column(
@@ -387,7 +430,10 @@ class _TransactionsListViewState extends State<_TransactionsListView> {
             decoration: InputDecoration(
               hintText: 'Search by category or note...',
               hintStyle: const TextStyle(color: NishTokens.textMuted),
-              prefixIcon: const Icon(Icons.search, color: NishTokens.textSecondary),
+              prefixIcon: const Icon(
+                Icons.search,
+                color: NishTokens.textSecondary,
+              ),
               filled: true,
               fillColor: NishTokens.surface,
               border: OutlineInputBorder(

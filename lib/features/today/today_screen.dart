@@ -61,19 +61,19 @@ class _TodayView extends StatelessWidget with ActionHandler {
                 child: Text(
                   AppDateUtils.fullDate(DateTime.now()),
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
             ),
-            
+
             // Score Card
             DailyScoreCard(
               score: controller.dailyScore,
               isLoading: controller.isLoading,
             ),
-            
+
             // Summary Row (New)
             TodaySummaryRow(
               mealsCount: controller.todayFoodCount,
@@ -99,7 +99,7 @@ class _TodayView extends StatelessWidget with ActionHandler {
 
             const SizedBox(height: 24),
             const Divider(),
-            
+
             // Routine
             const RoutineChecklist(),
           ],
@@ -108,7 +108,10 @@ class _TodayView extends StatelessWidget with ActionHandler {
     );
   }
 
-  Future<void> _confirmReset(BuildContext context, TodayController controller) async {
+  Future<void> _confirmReset(
+    BuildContext context,
+    TodayController controller,
+  ) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(

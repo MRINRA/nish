@@ -12,14 +12,18 @@ class SavingsLogic {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final target = DateTime(targetDate.year, targetDate.month, targetDate.day);
-    
+
     final diff = target.difference(today).inDays;
     return diff > 0 ? diff : 0;
   }
 
   /// Returns the amount needed per day to reach the target by the target date.
   /// Returns 0 if already reached or no time left.
-  static double getDailyNeeded(double target, double current, DateTime? targetDate) {
+  static double getDailyNeeded(
+    double target,
+    double current,
+    DateTime? targetDate,
+  ) {
     final remaining = getRemaining(target, current);
     if (remaining <= 0) return 0.0;
 

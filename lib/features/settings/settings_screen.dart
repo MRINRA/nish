@@ -26,37 +26,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           _SectionHeader(title: 'Data Management'),
-          
+
           _SettingsTile(
             icon: Icons.auto_awesome,
             title: 'Seed Demo Data',
             subtitle: 'Add sample entries for testing (saves to DB)',
-            trailing: _isSeeding 
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-              : Switch(
-                  value: false, 
-                  onChanged: (v) async {
-                    if (v) {
-                      await DataUtility.seedDemoData();
-                      if (!context.mounted) return;
-                      setState(() => _isSeeding = false);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Demo data seeded!')),
-                      );
-                    }
-                  }
-                ),
+            trailing: _isSeeding
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Switch(
+                    value: false,
+                    onChanged: (v) async {
+                      if (v) {
+                        await DataUtility.seedDemoData();
+                        if (!context.mounted) return;
+                        setState(() => _isSeeding = false);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Demo data seeded!')),
+                        );
+                      }
+                    },
+                  ),
           ),
-          
+
           const SizedBox(height: 8),
           _SettingsTile(
             icon: Icons.delete_sweep_outlined,
             title: 'Reset Today Only',
             subtitle: 'Wipe all logs for today only',
             textColor: NishTokens.expense,
-            trailing: _isResetting 
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: NishTokens.expense))
-              : null,
+            trailing: _isResetting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: NishTokens.expense,
+                    ),
+                  )
+                : null,
             onTap: _isResetting ? null : () => _confirmResetToday(context),
           ),
 
@@ -67,27 +78,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
             textColor: NishTokens.expense,
             onTap: () => _confirmResetAll(context),
           ),
-          
+
           const Divider(height: 32),
           _SectionHeader(title: 'Import / Export'),
-          
+
           _SettingsTile(
             icon: Icons.upload_file_outlined,
             title: 'Export JSON',
             subtitle: 'Feature coming soon',
             onTap: null,
           ),
-          
+
           _SettingsTile(
             icon: Icons.download_for_offline_outlined,
             title: 'Import JSON',
             subtitle: 'Feature coming soon',
             onTap: null,
           ),
-          
+
           const Divider(height: 32),
           _SectionHeader(title: 'System'),
-          
+
           _SettingsTile(
             icon: Icons.info_outline,
             title: 'Version',
@@ -103,16 +114,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: NishTokens.surface,
-        title: const Text('Confirm Reset', style: TextStyle(color: NishTokens.expense)),
+        title: const Text(
+          'Confirm Reset',
+          style: TextStyle(color: NishTokens.expense),
+        ),
         content: const Text(
           'This will permanently delete all records for today. Continue?',
           style: TextStyle(color: NishTokens.textSecondary),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('RESET', style: TextStyle(color: NishTokens.expense)),
+            child: const Text(
+              'RESET',
+              style: TextStyle(color: NishTokens.expense),
+            ),
           ),
         ],
       ),
@@ -135,7 +155,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: NishTokens.surface,
-        title: const Text('WIPE ALL DATA', style: TextStyle(color: NishTokens.expense)),
+        title: const Text(
+          'WIPE ALL DATA',
+          style: TextStyle(color: NishTokens.expense),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,17 +180,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: NishTokens.expense),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: NishTokens.expense,
+            ),
             onPressed: () {
               if (confirmCtrl.text == 'DELETE') {
                 Navigator.pop(context, true);
               } else {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Incorrect text.')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Incorrect text.')),
+                );
               }
             },
-            child: const Text('ERASE EVERYTHING', style: TextStyle(color: Colors.white)),
+            child: const Text(
+              'ERASE EVERYTHING',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -234,8 +267,17 @@ class _SettingsTile extends StatelessWidget {
       child: ListTile(
         onTap: onTap,
         leading: Icon(icon, color: textColor ?? NishTokens.textSecondary),
-        title: Text(title, style: TextStyle(color: textColor ?? NishTokens.textPrimary, fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitle, style: const TextStyle(color: NishTokens.textMuted, fontSize: 12)),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: textColor ?? NishTokens.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: const TextStyle(color: NishTokens.textMuted, fontSize: 12),
+        ),
         trailing: trailing,
       ),
     );

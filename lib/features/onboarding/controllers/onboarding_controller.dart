@@ -10,7 +10,7 @@ class OnboardingController extends ChangeNotifier {
   final TodayController _todayController;
 
   int _currentStep = 0;
-  
+
   // Profile Basics
   String name = '';
   double heightCm = 170.0;
@@ -59,7 +59,7 @@ class OnboardingController extends ChangeNotifier {
     }
     if (changed) notifyListeners();
   }
-  
+
   void checkInitialState() {
     _onTodayChanged();
   }
@@ -88,7 +88,7 @@ class OnboardingController extends ChangeNotifier {
       savingsGoal: Value(savingsGoal),
       isSetupComplete: const Value(true),
     );
-    
+
     await _userRepo.updateProfile(companion);
   }
 

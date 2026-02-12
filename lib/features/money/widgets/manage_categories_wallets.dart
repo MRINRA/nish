@@ -21,22 +21,38 @@ class ManageCategoriesWalletsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 16),
         children: [
-          _SectionHeader(title: 'Categories', onAdd: () => _addCategory(context)),
-          ...controller.categories.map((c) => ListTile(
-            title: Text(c.name, style: const TextStyle(color: NishTokens.textPrimary)),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete_outline, color: NishTokens.expense),
-              onPressed: () => _deleteCategory(context, c),
+          _SectionHeader(
+            title: 'Categories',
+            onAdd: () => _addCategory(context),
+          ),
+          ...controller.categories.map(
+            (c) => ListTile(
+              title: Text(
+                c.name,
+                style: const TextStyle(color: NishTokens.textPrimary),
+              ),
+              trailing: IconButton(
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: NishTokens.expense,
+                ),
+                onPressed: () => _deleteCategory(context, c),
+              ),
             ),
-          )),
+          ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
             child: Divider(color: NishTokens.border, height: 1),
           ),
           _SectionHeader(title: 'Wallets', onAdd: () => _addWallet(context)),
-          ...controller.wallets.map((w) => ListTile(
-            title: Text(w.name, style: const TextStyle(color: NishTokens.textPrimary)),
-          )),
+          ...controller.wallets.map(
+            (w) => ListTile(
+              title: Text(
+                w.name,
+                style: const TextStyle(color: NishTokens.textPrimary),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -48,15 +64,25 @@ class ManageCategoriesWalletsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Add Category'),
-        content: TextField(controller: ctrl, decoration: const InputDecoration(labelText: 'Name'), autofocus: true),
+        content: TextField(
+          controller: ctrl,
+          decoration: const InputDecoration(labelText: 'Name'),
+          autofocus: true,
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          TextButton(onPressed: () {
-            if (ctrl.text.isNotEmpty) {
-              controller.addCategory(ctrl.text);
-              Navigator.pop(ctx);
-            }
-          }, child: const Text('Add')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (ctrl.text.isNotEmpty) {
+                controller.addCategory(ctrl.text);
+                Navigator.pop(ctx);
+              }
+            },
+            child: const Text('Add'),
+          ),
         ],
       ),
     );
@@ -68,15 +94,25 @@ class ManageCategoriesWalletsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Add Wallet'),
-        content: TextField(controller: ctrl, decoration: const InputDecoration(labelText: 'Name'), autofocus: true),
+        content: TextField(
+          controller: ctrl,
+          decoration: const InputDecoration(labelText: 'Name'),
+          autofocus: true,
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          TextButton(onPressed: () {
-            if (ctrl.text.isNotEmpty) {
-              controller.addWallet(ctrl.text);
-              Navigator.pop(ctx);
-            }
-          }, child: const Text('Add')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (ctrl.text.isNotEmpty) {
+                controller.addWallet(ctrl.text);
+                Navigator.pop(ctx);
+              }
+            },
+            child: const Text('Add'),
+          ),
         ],
       ),
     );
@@ -84,8 +120,10 @@ class ManageCategoriesWalletsScreen extends StatelessWidget {
 
   void _deleteCategory(BuildContext context, BudgetCategory category) {
     // Check if used
-    final isUsed = controller.monthTransactions.any((t) => t.category == category.name);
-    
+    final isUsed = controller.monthTransactions.any(
+      (t) => t.category == category.name,
+    );
+
     if (isUsed) {
       String? reassignTo;
       showDialog(
@@ -100,21 +138,37 @@ class ManageCategoriesWalletsScreen extends StatelessWidget {
                 DropdownButton<String>(
                   value: reassignTo,
                   items: controller.categories
-                    .where((c) => c.id != category.id)
-                    .map((c) => DropdownMenuItem(value: c.name, child: Text(c.name)))
-                    .toList(),
+                      .where((c) => c.id != category.id)
+                      .map(
+                        (c) => DropdownMenuItem(
+                          value: c.name,
+                          child: Text(c.name),
+                        ),
+                      )
+                      .toList(),
                   onChanged: (v) => setState(() => reassignTo = v),
                 ),
               ],
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
               TextButton(
-                onPressed: reassignTo == null ? null : () {
-                  controller.deleteCategory(category.id, reassignTo: reassignTo);
-                  Navigator.pop(ctx);
-                },
-                child: const Text('Reassign & Delete', style: TextStyle(color: Colors.red)),
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+              TextButton(
+                onPressed: reassignTo == null
+                    ? null
+                    : () {
+                        controller.deleteCategory(
+                          category.id,
+                          reassignTo: reassignTo,
+                        );
+                        Navigator.pop(ctx);
+                      },
+                child: const Text(
+                  'Reassign & Delete',
+                  style: TextStyle(color: Colors.red),
+                ),
               ),
             ],
           ),
@@ -135,15 +189,15 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(
-        title, 
+        title,
         style: const TextStyle(
           color: NishTokens.textPrimary,
-          fontWeight: FontWeight.bold, 
+          fontWeight: FontWeight.bold,
           fontSize: 18,
         ),
       ),
       trailing: IconButton(
-        icon: const Icon(Icons.add_circle_outline, color: NishTokens.primary), 
+        icon: const Icon(Icons.add_circle_outline, color: NishTokens.primary),
         onPressed: onAdd,
       ),
     );

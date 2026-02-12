@@ -31,8 +31,8 @@ class DailyScoreCard extends StatelessWidget {
                 Text(
                   getMessage(score),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
                 ),
               ],
             ),
@@ -47,15 +47,17 @@ class DailyScoreCard extends StatelessWidget {
                         CircularProgressIndicator(
                           value: score / 100,
                           strokeWidth: 8,
-                          backgroundColor:
-                              Theme.of(context).colorScheme.surfaceContainerHighest,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest,
                           color: _getScoreColor(score),
                           strokeCap: StrokeCap.round,
                         ),
                         Center(
                           child: Text(
                             '$score',
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: _getScoreColor(score),
                                 ),

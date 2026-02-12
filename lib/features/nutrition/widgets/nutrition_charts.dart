@@ -22,7 +22,10 @@ class NutritionCharts extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Text('Weekly Progress', style: Theme.of(context).textTheme.titleLarge),
+          child: Text(
+            'Weekly Progress',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
         ),
         _buildProteinChart(context),
         const SizedBox(height: 24),
@@ -46,7 +49,10 @@ class NutritionCharts extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('Protein Consistency (g)'),
-              Text('Avg: ${_calcAvg(data.values).toStringAsFixed(1)}g', style: const TextStyle(color: Colors.blueAccent)),
+              Text(
+                'Avg: ${_calcAvg(data.values).toStringAsFixed(1)}g',
+                style: const TextStyle(color: Colors.blueAccent),
+              ),
             ],
           ),
         ),
@@ -67,7 +73,9 @@ class NutritionCharts extends StatelessWidget {
                         toY: data[days[i]]!,
                         color: Colors.blueAccent,
                         width: 12,
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(4),
+                        ),
                       ),
                     ],
                   );
@@ -79,14 +87,22 @@ class NutritionCharts extends StatelessWidget {
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         int index = value.toInt();
-                        if (index < 0 || index >= days.length) return const Text('');
+                        if (index < 0 || index >= days.length) {
+                          return const Text('');
+                        }
                         return Text(days[index].substring(0, 1));
                       },
                     ),
                   ),
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
@@ -110,7 +126,10 @@ class NutritionCharts extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('Water Intake (ml)'),
-              Text('Avg: ${_calcAvg(data.values).toStringAsFixed(0)}ml', style: const TextStyle(color: Colors.cyanAccent)),
+              Text(
+                'Avg: ${_calcAvg(data.values).toStringAsFixed(0)}ml',
+                style: const TextStyle(color: Colors.cyanAccent),
+              ),
             ],
           ),
         ),
@@ -131,7 +150,9 @@ class NutritionCharts extends StatelessWidget {
                         toY: data[days[i]]!,
                         color: Colors.cyanAccent,
                         width: 12,
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(4),
+                        ),
                       ),
                     ],
                   );
@@ -143,14 +164,22 @@ class NutritionCharts extends StatelessWidget {
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         int index = value.toInt();
-                        if (index < 0 || index >= days.length) return const Text('');
+                        if (index < 0 || index >= days.length) {
+                          return const Text('');
+                        }
                         return Text(days[index].substring(0, 1));
                       },
                     ),
                   ),
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
@@ -174,7 +203,10 @@ class NutritionCharts extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('Routine Adherence (%)'),
-              Text('Avg: ${_calcAvg(data.values).toStringAsFixed(0)}%', style: const TextStyle(color: Colors.redAccent)),
+              Text(
+                'Avg: ${_calcAvg(data.values).toStringAsFixed(0)}%',
+                style: const TextStyle(color: Colors.redAccent),
+              ),
             ],
           ),
         ),
@@ -210,14 +242,22 @@ class NutritionCharts extends StatelessWidget {
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         int index = value.toInt();
-                        if (index < 0 || index >= days.length) return const Text('');
+                        if (index < 0 || index >= days.length) {
+                          return const Text('');
+                        }
                         return Text(days[index].substring(0, 1));
                       },
                     ),
                   ),
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                 ),
                 gridData: const FlGridData(show: true, drawVerticalLine: false),
                 borderData: FlBorderData(show: false),
@@ -235,7 +275,7 @@ class NutritionCharts extends StatelessWidget {
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final dayKey = DateFormat('E').format(date);
-      
+
       double protein = 0;
       for (final entry in weeklyFood) {
         if (entry.entryTime.year == date.year &&
@@ -255,7 +295,7 @@ class NutritionCharts extends StatelessWidget {
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final dayKey = DateFormat('E').format(date);
-      
+
       double water = 0;
       for (final entry in weeklyWater) {
         if (entry.entryTime.year == date.year &&
@@ -275,7 +315,7 @@ class NutritionCharts extends StatelessWidget {
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final dayKey = DateFormat('E').format(date);
-      
+
       double score = 0;
       for (final checkin in weeklyCheckins) {
         if (checkin.date.year == date.year &&

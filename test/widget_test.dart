@@ -6,14 +6,18 @@ import 'package:nish/app/app.dart';
 import 'package:nish/database/app_database.dart';
 
 void main() {
-  testWidgets('App renders Today tab and interacts', (WidgetTester tester) async {
+  testWidgets('App renders Today tab and interacts', (
+    WidgetTester tester,
+  ) async {
     // 1. Setup In-Memory Database
     final inMemory = NativeDatabase.memory();
     final db = AppDatabase(inMemory);
     AppDatabase.setInstance(db);
 
     // Seed setup complete to bypass onboarding in this test
-    await db.into(db.userProfiles).insert(
+    await db
+        .into(db.userProfiles)
+        .insert(
           UserProfilesCompanion(
             isSetupComplete: const Value(true),
             preferredLanguage: const Value('en'),
@@ -32,21 +36,21 @@ void main() {
 
     // 3. Verify Today Tab is present
     expect(find.text('Today'), findsWidgets);
-    expect(find.text('Daily Score'), findsOneWidget); 
-    
+    expect(find.text('Daily Score'), findsOneWidget);
+
     // 4. Verify Quick Actions
     expect(find.byIcon(Icons.restaurant), findsWidgets);
     expect(find.byIcon(Icons.local_drink), findsWidgets);
 
     // 5. Interact (Add Water)
-    // Tap water bottle icon in QuickActionGrid? 
+    // Tap water bottle icon in QuickActionGrid?
     // Wait, QuickActionGrid has water icon?
     // QuickActionGrid uses `Shortcuts` or specific icons.
     // Let's tap the Floating Action Button or the Grid items.
     // QuickActionGrid items have specific keys or icons.
     // Item 2 is Water.
     // Let's just verify it renders for now as "Skeleton test".
-    
+
     // Clean up
     await db.close();
   });

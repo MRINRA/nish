@@ -15,7 +15,7 @@ void main() {
 
       final past = now.subtract(const Duration(days: 5));
       expect(SavingsLogic.getDaysLeft(past), 0);
-      
+
       expect(SavingsLogic.getDaysLeft(null), 0);
     });
 
@@ -24,15 +24,22 @@ void main() {
       final targetDate = now.add(const Duration(days: 10));
       // 1000 target, 0 current, 10 days = 100/day
       expect(SavingsLogic.getDailyNeeded(1000, 0, targetDate), 100.0);
-      
+
       // 1000 target, 500 current, 10 days = 50/day
       expect(SavingsLogic.getDailyNeeded(1000, 500, targetDate), 50.0);
-      
+
       // Target already reached
       expect(SavingsLogic.getDailyNeeded(1000, 1000, targetDate), 0.0);
-      
+
       // No time left but target not reached
-      expect(SavingsLogic.getDailyNeeded(1000, 500, now.subtract(const Duration(days: 1))), 0.0);
+      expect(
+        SavingsLogic.getDailyNeeded(
+          1000,
+          500,
+          now.subtract(const Duration(days: 1)),
+        ),
+        0.0,
+      );
     });
 
     test('getProgress returns clamped percentage', () {
