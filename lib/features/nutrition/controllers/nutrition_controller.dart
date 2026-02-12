@@ -119,7 +119,9 @@ class NutritionController extends ChangeNotifier {
 
   @override
   void dispose() {
-    for (var s in _subscriptions) s.cancel();
+    for (var s in _subscriptions) {
+      s.cancel();
+    }
     super.dispose();
   }
 }

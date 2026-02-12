@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:drift/drift.dart';
 import 'package:nish/common/utils/date_utils.dart';
 import '../../features/money/repositories/money_repository.dart';
 import '../../database/app_database.dart';
@@ -66,15 +67,18 @@ class DataUtility {
 
   /// Wipe ALL app data.
   static Future<void> resetAllData() async {
-    // This assumes repository or DB has a way to clear everything.
-    // For now, we manually clear major tables via repos or direct DB access if possible.
-    // Nish uses AppDatabase.instance
     final db = AppDatabase.instance;
-    await db.customStatement('DELETE FROM money_transactions');
-    await db.customStatement('DELETE FROM food_entries');
-    await db.customStatement('DELETE FROM water_entries');
-    await db.customStatement('DELETE FROM daily_checkins');
-    await db.customStatement('DELETE FROM savings_goals');
-    await db.customStatement('UPDATE user_profiles SET is_setup_complete = 0');
+    await db.transaction(() async {
+      await db.delete(db.moneyTransactions).go();
+      await db.delete(db.foodEntries).go();
+      await db.delete(db.waterEntries).go();
+      await db.delete(db.dailyCheckins).go();
+      await db.delete(db.savingsGoals).go();
+      await db.delete(db.routineItems).go();
+      await db.delete(db.wallets).go();
+      await db.delete(db.budgetCategories).go();
+      await (db.update(db.userProfiles)..where((t) => t.id.isNotNull()))
+          .write(const UserProfilesCompanion(isSetupComplete: Value(false)));
+    });
   }
 }

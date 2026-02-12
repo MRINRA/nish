@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:nish/common/theme/nish_tokens.dart';
 import 'controllers/onboarding_controller.dart';
 import '../today/controllers/today_controller.dart';
 import '../../common/repositories/user_repository.dart';
@@ -49,8 +50,8 @@ class _OnboardingViewState extends State<_OnboardingView> {
             // Progress bar
             LinearProgressIndicator(
               value: (controller.currentStep + 1) / 6,
-              backgroundColor: Colors.grey.shade200,
-              valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+              backgroundColor: Colors.grey.withAlpha(51),
+              valueColor: const AlwaysStoppedAnimation<Color>(NishTokens.primary),
             ),
             
             Expanded(
@@ -118,13 +119,16 @@ class _OnboardingViewState extends State<_OnboardingView> {
   }
 
   bool _canProceed(OnboardingController controller) {
-    if (controller.currentStep == 3) {
+    if (controller.currentStep == 1) {
+      return controller.name.trim().isNotEmpty;
+    }
+    if (controller.currentStep == 4) {
       // Working test must be all green
       return controller.isTestWaterDone && 
              controller.isTestMealDone && 
              controller.isTestExpenseDone && 
              controller.isTestWorkoutDone;
     }
-    return true; // Simple for now
+    return true; 
   }
 }

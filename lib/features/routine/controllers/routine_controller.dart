@@ -70,9 +70,7 @@ class RoutineController extends ChangeNotifier {
   }
   
   Future<void> toggleItem(int id) async {
-    if (_todayCheckin == null) {
-      _todayCheckin = await _checkinRepo.getTodayCheckin();
-    }
+    _todayCheckin ??= await _checkinRepo.getTodayCheckin();
     
     final newIds = List<int>.from(_completedIds);
     if (newIds.contains(id)) {

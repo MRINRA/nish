@@ -40,4 +40,18 @@ class UserRepository {
     await (_db.update(_db.userProfiles)..where((t) => t.id.equals(profile.id)))
         .write(const UserProfilesCompanion(isSetupComplete: Value(true)));
   }
+
+  /// Detects if there is any logged data in the database across major tables.
+  Future<bool> hasExistingLogs() async {
+    final food = await _db.select(_db.foodEntries).get();
+    if (food.isNotEmpty) return true;
+    final water = await _db.select(_db.waterEntries).get();
+    if (water.isNotEmpty) return true;
+    final txs = await _db.select(_db.moneyTransactions).get();
+    if (txs.isNotEmpty) return true;
+    // Checkins count only if not default? 
+    // Actually, any checkin row implies user activity or at least some initialization.
+    final checkins = await _db.select(_db.dailyCheckins).get();
+    return checkins.isNotEmpty;
+  }
 }

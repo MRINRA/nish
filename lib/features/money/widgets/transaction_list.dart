@@ -37,7 +37,7 @@ class TransactionList extends StatelessWidget {
       physics: physics,
       itemCount: transactions.length,
       padding: const EdgeInsets.symmetric(vertical: 8),
-      separatorBuilder: (_, __) => Divider(
+      separatorBuilder: (context, index) => Divider(
         height: 1,
         color: NishTokens.border.withAlpha(26),
         indent: 16,

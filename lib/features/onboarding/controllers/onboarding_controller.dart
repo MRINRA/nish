@@ -59,6 +59,10 @@ class OnboardingController extends ChangeNotifier {
     }
     if (changed) notifyListeners();
   }
+  
+  void checkInitialState() {
+    _onTodayChanged();
+  }
 
   void nextStep() {
     _currentStep++;
@@ -91,7 +95,9 @@ class OnboardingController extends ChangeNotifier {
   @override
   void dispose() {
     _todayController.removeListener(_onTodayChanged);
-    for (var s in _subscriptions) s.cancel();
+    for (var s in _subscriptions) {
+      s.cancel();
+    }
     super.dispose();
   }
 }

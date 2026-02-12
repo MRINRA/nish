@@ -93,8 +93,11 @@ class MoneyController extends ChangeNotifier {
     _subscriptions.add(_moneyRepo.watchTransactions().listen((data) {
       double bal = 0;
       for (final tx in data) {
-        if (tx.type == 'income') bal += tx.amount;
-        else bal -= tx.amount;
+        if (tx.type == 'income') {
+          bal += tx.amount;
+        } else {
+          bal -= tx.amount;
+        }
       }
       _totalBalance = bal;
       notifyListeners();
@@ -182,7 +185,9 @@ class MoneyController extends ChangeNotifier {
 
   @override
   void dispose() {
-    for (var s in _subscriptions) s.cancel();
+    for (var s in _subscriptions) {
+      s.cancel();
+    }
     super.dispose();
   }
 }
